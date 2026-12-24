@@ -1,0 +1,6 @@
+{
+  "name": "Razeth",
+  "description": "RAZETH — Precision in Engineering. Elegance in Design. Personal digital headquarters exploring software architecture, complex systems, identity engineering, and interactive graphics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

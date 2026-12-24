@@ -1,0 +1,684 @@
+# **Razeth — Personal identity & design direction**
+
+Based on our conversations, your landing page should feel like a fusion of **a software architect, a systems engineer, a digital craftsman, and a futuristic personal brand**.
+
+You have a much stronger identity than the typical developer portfolio. Your interests extend beyond writing code into designing architecture, engineering reusable systems, refining visual experiences, and establishing a recognizable visual identity.
+
+I would build your landing page around the concept of **Precision, Intelligence, and Elegance**, rather than a generic developer portfolio with floating programming language icons.
+
+## **1. Your personal brand**
+
+# **R A Z E T H**
+
+Precision in engineering. Elegance in design.
+
+Conceptual brand treatment — not your original logo
+
+**Crimson Red**
+
+\#B81032
+
+**Obsidian Black**
+
+\#0B0B0D
+
+**Platinum**
+
+\#C9CDD2
+
+Your established color preferences are Crimson Red, Obsidian Black, and Platinum. I would interpret them as follows:
+
+- **Crimson Red:** ambition, energy, determination and distinctive identity.
+- **Obsidian Black:** sophistication, authority, depth and mystery.
+- **Platinum:** precision, refinement, modernity and understated luxury.
+
+Your logo preference is geometric, symmetrical, minimalistic and futuristic, with the R integrated inside a larger A-shaped structure. You favor a recognizable symbol over a complicated illustration.
+
+The exact hexadecimal colors above are my proposed interpretations of your palette, not confirmed official brand values.
+
+## **2. Your personality and working philosophy**
+
+These are characteristics I have inferred from how you approach projects and conversations.
+
+| Characteristic        | How it manifests                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Analytical            | You investigate underlying causes instead of accepting superficial fixes.                                |
+| Architecture-oriented | You consider how individual components fit into the entire system.                                       |
+| Detail-oriented       | You care about edge cases, naming, proportions, alignment and consistency.                               |
+| Independent thinker   | You challenge recommendations when they conflict with your requirements.                                 |
+| Future-oriented       | You consider maintainability, extensibility and future technology upgrades.                              |
+| Iterative             | You repeatedly refine implementations until they meet your standards.                                    |
+| Quality-conscious     | You value correctness and long-term reliability over quick workarounds.                                  |
+| Creative              | You combine technical engineering with visual design and personal branding.                              |
+| Pragmatic             | You adapt architecture to real-world operational requirements rather than blindly following conventions. |
+
+You also frequently cross-check recommendations between ChatGPT, Claude and coding agents. You prefer conclusions supported by actual implementations rather than assumptions based on outdated information.
+
+## **3. Your technical identity**
+
+Your technical interests are best represented as **full-stack engineering with a strong emphasis on software architecture and complex systems**.
+
+**Backend engineering**
+
+NestJS, TypeScript, Prisma ORM, PostgreSQL, Supabase, modular services and API architecture.
+
+**Frontend engineering**
+
+Next.js, React, MUI, React-Admin, TanStack Table, React Hook Form and Jotai.
+
+**Identity & security**
+
+Better Auth, OAuth 2.0, OpenID Connect, RBAC, multi-tenancy and authorization architecture.
+
+**Data architecture**
+
+Relational modeling, organizational boundaries, centralized registries and complex business domains.
+
+**Cloud infrastructure**
+
+Supabase, Cloudflare R2, Turnstile and cloud-based application infrastructure.
+
+**Creative engineering**
+
+SVG, CSS animations, Three.js, shaders, realistic planetary rendering and interactive graphics.
+
+## **4. Your notable projects**
+
+| Project                          | Focus                                                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Pharmacy management platform     | Inventory, POS, expiration tracking, dynamic product units, branches, warehouses and SaaS architecture.                                   |
+| Civil-service HR architecture    | Independent ministries, centralized civil-service registry, employment history, cross-organization authorization and identity management. |
+| Advanced authentication systems  | Dynamic identity providers, hybrid authentication, session management and organizational permissions.                                     |
+| Reusable frontend infrastructure | Custom data tables, advanced form inputs, validation feedback and component architecture.                                                 |
+| TypeScript utilities             | Duration parsing, localization, robust type handling and reusable utility services.                                                       |
+| Experimental graphics            | Realistic Earth rendering, atmospheric scattering, orbital mechanics, planetary illumination and SVG effects.                             |
+| Razeth visual identity           | Symmetrical monograms, futuristic branding and geometric vector design.                                                                   |
+
+These should be presented as projects and areas of ongoing work, without falsely implying that every system is completed or publicly deployed.
+
+## **5. Your aesthetic preferences**
+
+Your visual taste appears to sit at the intersection of futuristic technology, cinematic science fiction, precision engineering and understated luxury.
+
+[Sleek Space Asset Pack :: Behance](https://images.openai.com/static-rsc-4/-Yf5yyQHz4LWorEJb_H-PxFZpWw9CiXgmCe03yNKbRv8ux7xFqv28j7favMGaB4GoiIt7scwgax86pA6VnmNXHtVcj7T6peTWDESrH9mijec6p7CKew1sXW460SwzbO1tPe6B-tUdLvlpyfM8vvVuw_5IVhoRifxSwKGlQRnmxo?purpose=inline)
+
+**Luxury futurism**
+
+Dark surfaces, controlled red accents and premium typography.
+
+[Futuristic  UI  Hud by Benjamin Walker on Dribbble](https://images.openai.com/static-rsc-4/U7e6Mn2NUuOYlsHKayeHWgeTVNCbDHXbPWBGqAieqmRmQnWb4JX-No8U7BnkYZfMoEEMw3nDAJSAgiYNZK8BuTwn3j76LZefbiXeMcZPNSiW0sujSofAhBsaGZHwZTQConljhiD6KS9Vl9bHj0AtUbkhsyWN8NaSzOlixxeJOhA?purpose=inline)
+
+**Precision engineering**
+
+Geometric grids, technical details and structured layouts.
+
+[itsiken (@itsiken) | Unsplash Photo Community](https://images.openai.com/static-rsc-4/yCg6wjSyJZJp2q7DupBtBxnBO8QU_bD7hdKsSbhQ9v1i1q6WWyBt6s4U59JOyM1xrA9WC_sXaRupw_SBKuprLKK-UwJlXwS1K4UqM4BCaMCBoX1YfxFiLfK5erEtj76HOHwOQ43hlgLzSrKulel0O1hB6Achr95E-DCcYlXDUUA?purpose=inline)
+
+**Cosmic sophistication**
+
+Atmospheric lighting, planetary scale and realistic depth.
+
+[Serious, Masculine, Gaming Logo Design for CvG by DaiDesigns | Design #27836882](https://images.openai.com/static-rsc-4/DwDJtBxFgL-izw1zr6zOTZulalzz9lTeimeTX87yu1Ju7TQYzSxFGlhQ4bq-TOsPmiL_D9iEs4zpsXcQ12-Y4ZQQaYAaMNzTW_0QTEP5ap1imygAZ2HclJz6GENbzYq7aHn4FdkNgmpWmGjXaGaWj2amuMX6Uz9MY2oA3rN_8BY?purpose=inline)
+
+**Geometric identity**
+
+Symmetry, sharp proportions and platinum finishes.
+
+Your interest in anime, particularly the visual styles associated with Railgun, Sword Art Online and other Japanese animation, also suggests an appreciation for futuristic worlds and expressive visual storytelling. However, I would keep that influence subtle on a professional landing page rather than make the website explicitly anime-themed.
+
+# **6. Recommended landing page concept**
+
+I would call the design concept **RAZETH — Beyond the Interface**.
+
+The website should feel like entering your personal digital headquarters, rather than simply opening an online résumé.
+
+**R A Z E T H**
+
+About　Work　Contact
+
+01 / ARCHITECTURE
+
+Systems that scale.
+
+02 / ENGINEERING
+
+Precision by design.
+
+03 / CREATIVITY
+
+Beyond convention.
+
+Illustrative landing page direction, not a finished website.
+
+The central visual could be a procedurally rendered planet, an abstract architectural structure, or an interactive three-dimensional version of your actual Razeth monogram.
+
+The animations should communicate sophistication rather than simply demonstrate technical capability.
+
+## **7. Your potential personal slogans**
+
+| Slogan                                            | Personality                    |
+| ------------------------------------------------- | ------------------------------ |
+| **Precision in Engineering. Elegance in Design.** | Professional and balanced      |
+| Engineering Beyond the Ordinary.                  | Ambitious and distinctive      |
+| Where Logic Meets Imagination.                    | Technical and creative         |
+| Architecting Complexity into Simplicity.          | Architecture-focused           |
+| Built with Purpose. Refined with Precision.       | Premium craftsmanship          |
+| Beyond Code. Beyond Convention.                   | Futuristic and independent     |
+| Master the Complexity. Refine the Experience.     | Analytical and design-oriented |
+| Intelligence by Design.                           | Minimalistic and sophisticated |
+
+My preference for your primary brand slogan is **Precision in Engineering. Elegance in Design.** It represents both sides of your personality without sounding excessively dramatic.
+
+# **8. Complete prompt for Google AI Studio**
+
+You can copy the following prompt directly into Google AI Studio. I have included your personal profile, technical interests, design preferences and implementation requirements so that it can produce something genuinely personalized.
+
+# Build a Personalized Landing Page for RAZETH
+
+Act as a world-class creative director, senior UI/UX designer, brand strategist, and full-stack frontend engineer.
+
+Design and implement a premium, highly personalized personal landing page for me under my digital identity, **RAZETH**.
+
+Do not create a generic developer portfolio. The website must reflect my personality, engineering philosophy, technical interests, creative ambitions, and established visual identity.
+
+## 1. About me
+
+My preferred name and digital identity is Razeth.
+
+I am a technically oriented creator with strong interests in software engineering, software architecture, complex enterprise systems, frontend engineering, identity management, database architecture, and creative digital experiences.
+
+My personality and working style can be described as:
+
+- Analytical and systematic.
+- Highly attentive to details.
+- Architecture-oriented rather than purely implementation-oriented.
+- Independent-minded and willing to challenge conventional approaches.
+- Interested in understanding underlying mechanisms.
+- Focused on precision, consistency, correctness, and maintainability.
+- Future-oriented and interested in emerging technologies.
+- Iterative in both engineering and visual design.
+- Interested in balancing technical complexity with intuitive user experiences.
+- Unwilling to settle for superficial fixes when a more robust solution is possible.
+- Appreciative of symmetry, proportion, structure, and visual harmony.
+
+I approach software development as both engineering and craftsmanship.
+
+I value solutions that are scalable, modular, reusable, maintainable, secure, and thoughtfully designed.
+
+I also value simplicity, but not at the expense of functionality or architectural correctness.
+
+## 2. Technical interests and technology stack
+
+My technical interests include:
+
+**Backend engineering**
+
+- TypeScript
+- NestJS
+- Prisma ORM
+- PostgreSQL
+- Supabase
+- Modular backend architecture
+- Reusable services
+- Enterprise business logic
+- REST APIs
+
+**Frontend engineering**
+
+- React
+- Next.js
+- Material UI
+- React-Admin
+- TanStack Table
+- React Hook Form
+- Jotai
+- Reusable component systems
+- Advanced forms and validation
+- Responsive administrative interfaces
+
+**Authentication and security**
+
+- Better Auth
+- OAuth 2.0
+- OpenID Connect
+- Dynamic identity providers
+- Role-based access control
+- Organizational authorization
+- Multi-tenant architecture
+- Session management
+
+**Cloud and infrastructure**
+
+- Supabase
+- Cloudflare R2
+- Cloudflare Turnstile
+- Cloud-based application architecture
+
+**Creative engineering**
+
+- SVG graphics
+- CSS animations
+- Three.js
+- WebGL
+- Realistic planetary rendering
+- Atmospheric scattering
+- Physically inspired lighting
+- Orbital visualization
+- Geometric logo design
+- Interactive digital experiences
+
+## 3. Projects and areas of work
+
+Use the following as the basis for project showcases.
+
+### Pharmacy Management Platform
+
+A comprehensive pharmacy inventory and point-of-sale system involving multi-store architecture, warehouses, product expiration tracking, dynamic product units, barcode and QR scanning, permissions, and SaaS-oriented design.
+
+### Civil-Service HR Architecture
+
+An enterprise-scale human resource architecture involving independent government ministries, centralized civil-service identity, cross-ministry employment history, organizational authorization, and complex administrative workflows.
+
+Present this at a high level without exposing confidential information or implying official government endorsement.
+
+### Identity and Authentication Architecture
+
+Exploration and implementation of modern authentication systems, dynamic identity providers, hybrid authentication, organizational permissions, and secure session management.
+
+### Reusable Frontend Infrastructure
+
+Advanced data tables, reusable form components, custom validation systems, state management, and flexible administrative UI architecture.
+
+### TypeScript Engineering Utilities
+
+Reusable utilities for duration parsing, localization, type handling, validation, and robust edge-case management.
+
+### Experimental Digital Graphics
+
+Realistic Earth and planetary visualization, atmospheric lighting, orbital motion, shaders, SVG effects, and interactive graphics.
+
+### Razeth Brand Identity
+
+A geometric, symmetrical personal monogram and visual identity that combines futuristic technology with understated luxury.
+
+Treat these as areas of work, experimentation, and ongoing development. Do not invent completion dates, clients, employers, awards, performance metrics, testimonials, or professional credentials.
+
+## 4. Brand identity
+
+Brand name: **RAZETH**
+
+Primary slogan:
+
+**Precision in Engineering. Elegance in Design.**
+
+Secondary brand messaging:
+
+- Engineering Beyond the Ordinary.
+- Where Logic Meets Imagination.
+- Architecting Complexity into Simplicity.
+- Built with Purpose. Refined with Precision.
+
+The brand should communicate:
+
+- Intelligence
+- Precision
+- Sophistication
+- Ambition
+- Independence
+- Technical mastery
+- Creativity
+- Controlled power
+- Timelessness
+
+My existing logo concept is a symmetrical geometric monogram with an R integrated inside a larger A-shaped structure.
+
+If I provide an original SVG or logo image, preserve its exact geometry and proportions. Do not reinterpret, redraw, or replace it with a newly generated logo.
+
+## 5. Color palette
+
+My established personal colors are:
+
+- Crimson Red
+- Obsidian Black
+- Platinum
+
+Use the following suggested palette as a starting point:
+
+- Obsidian Black: #0B0B0D
+- Deep Black: #050506
+- Elevated Surface: #141417
+- Crimson Red: #B81032
+- Bright Crimson: #DC143C
+- Deep Crimson: #780D25
+- Platinum: #C9CDD2
+- Soft Platinum: #E4E4E7
+- Muted Metallic Gray: #85858F
+
+Use black as the dominant foundation, platinum for typography and metallic details, and crimson as a deliberate accent.
+
+A suggested visual balance is 75% dark surfaces, 20% neutral and platinum elements, and 5% crimson accents.
+
+Do not overwhelm the website with red.
+
+Avoid rainbow gradients, generic purple-and-blue AI gradients, excessive neon lighting, and visually noisy cyberpunk effects.
+
+## 6. Overall aesthetic
+
+Combine the following design directions:
+
+- Luxury futurism
+- Cinematic science fiction
+- Swiss-inspired typography
+- Precision engineering
+- Minimalist architectural design
+- High-end technology branding
+- Subtle aerospace-inspired interfaces
+- Geometric symmetry
+- Editorial design
+- Physically inspired lighting
+
+The result should feel like a premium personal digital headquarters belonging to an engineer and creative technologist.
+
+It should feel powerful without being aggressive, luxurious without being flashy, futuristic without being gimmicky, and minimal without being empty.
+
+Take subtle inspiration from premium automotive brands, aerospace interfaces, high-end industrial design, and futuristic cinematic environments.
+
+Do not directly imitate an existing company's website.
+
+## 7. Typography
+
+Use a sophisticated modern sans-serif typography system.
+
+Consider Geist, Space Grotesk, Manrope, or similar fonts.
+
+Use a restrained monospace font such as JetBrains Mono for technical annotations, metadata, section indices, and architectural details.
+
+Typography should feature:
+
+- Strong visual hierarchy.
+- Carefully controlled letter spacing.
+- Generous whitespace.
+- Large, confident hero headlines.
+- Excellent readability.
+- Consistent alignment.
+- Editorial-quality composition.
+
+Avoid using futuristic display fonts for long paragraphs.
+
+## 8. Website structure
+
+### Navigation
+
+Create a minimal navigation bar containing:
+
+- Razeth monogram and wordmark
+- Home
+- About
+- Expertise
+- Projects
+- Lab
+- Contact
+- Theme control
+
+Use a refined sticky navigation behavior with subtle translucency.
+
+### Hero section
+
+Create a cinematic and visually memorable opening experience.
+
+Suggested headline:
+
+**Engineering beyond the ordinary.**
+
+Supporting text:
+
+I explore the intersection of software architecture, intelligent systems, and refined digital experiences — transforming complex ideas into purposeful, scalable solutions.
+
+Primary action: Explore My Work
+
+Secondary action: Discover My Philosophy
+
+The hero should feature an original interactive visual, such as:
+
+- A realistic rotating planet with subtle crimson atmospheric lighting.
+- An abstract three-dimensional architectural structure.
+- A metallic geometric representation of the Razeth monogram.
+- A sophisticated procedural visualization of interconnected systems.
+
+Choose one coherent visual direction instead of combining all of them.
+
+The visual must complement the typography rather than compete with it.
+
+### About section
+
+Introduce my personality and approach to engineering.
+
+Focus on how I think, solve problems, and design systems rather than presenting an ordinary chronological biography.
+
+Use concise editorial storytelling and a visually structured layout.
+
+Do not invent personal details.
+
+### Engineering philosophy
+
+Present my core principles:
+
+- Architecture before implementation.
+- Precision over shortcuts.
+- Simplicity through understanding.
+- Security by design.
+- Maintainability as a priority.
+- Creativity grounded in logic.
+- Continuous refinement.
+
+Use subtle architectural diagrams, geometric compositions, or technical annotations where appropriate.
+
+### Expertise section
+
+Organize my expertise into meaningful domains rather than displaying an enormous wall of technology logos.
+
+Suggested domains:
+
+- Software Architecture
+- Backend Engineering
+- Frontend Engineering
+- Identity and Security
+- Data Architecture
+- Creative Engineering
+
+Make the content informative, concise, and visually sophisticated.
+
+### Selected projects
+
+Create an editorial-style project showcase.
+
+Each project should include:
+
+- Project name.
+- Domain.
+- Short description.
+- Architectural or technical focus.
+- Relevant technology.
+- Optional project details.
+
+Avoid generic stock photographs.
+
+Use abstract architectural visuals, interface previews, data structures, or original geometric compositions.
+
+Do not invent live project URLs or source repositories.
+
+### Experimental lab
+
+Create a section called **Razeth Lab**.
+
+This section represents my curiosity, experimentation, and creative engineering interests.
+
+Potential experiments include:
+
+- Planetary visualization.
+- Realistic atmospheric rendering.
+- SVG and procedural graphics.
+- Interactive geometric structures.
+- Advanced UI components.
+- TypeScript utilities.
+- Architectural experiments.
+
+This section can be more visually expressive than the professional project showcase while retaining the same visual identity.
+
+### Contact section
+
+Create a minimal, confident closing section.
+
+Suggested headline:
+
+**Let's build something meaningful.**
+
+Include configurable links for GitHub, email, and other professional profiles.
+
+My GitHub username is Pizeth.
+
+Use placeholders for contact information that I have not provided.
+
+Do not invent social accounts or contact details.
+
+### Footer
+
+Include the Razeth identity, a concise brand statement, navigation links, and a minimal copyright notice.
+
+## 9. Motion and interaction
+
+Motion should feel cinematic, deliberate, and physically believable.
+
+Consider:
+
+- Smooth scrolling.
+- Subtle scroll-triggered reveals.
+- Carefully controlled parallax.
+- Soft atmospheric lighting.
+- Slow procedural motion.
+- Refined hover interactions.
+- Smooth section transitions.
+- Metallic reflections.
+- Subtle animated technical diagrams.
+- Interactive 3D visuals.
+
+Avoid:
+
+- Excessive bouncing.
+- Constantly moving text.
+- Unnecessary custom cursors.
+- Distracting particle explosions.
+- Overused typewriter effects.
+- Excessive glowing borders.
+- Scroll hijacking.
+- Long mandatory loading animations.
+- Animation that interferes with reading.
+
+Respect prefers-reduced-motion and provide graceful fallbacks.
+
+## 10. Implementation requirements
+
+Build a functional, production-quality website rather than a static mockup.
+
+Prefer:
+
+- React and TypeScript.
+- Next.js when supported by the environment.
+- Modular and reusable components.
+- A centralized design-token system.
+- CSS variables for brand colors.
+- Semantic HTML.
+- Accessible navigation and interactions.
+- Responsive layouts.
+- Three.js or React Three Fiber where a 3D experience adds meaningful value.
+
+If the environment requires Vite or another React-based setup, adapt the architecture while preserving the design direction.
+
+Support:
+
+- Desktop, tablet, and mobile.
+- Keyboard navigation.
+- Accessible contrast.
+- Reduced-motion preferences.
+- Optimized loading.
+- Lazy-loaded 3D content.
+- Graceful fallback for unsupported WebGL devices.
+- SEO metadata.
+- Open Graph metadata.
+- Configurable personal information and project data.
+
+Use a dark-first theme. If implementing a light theme, make it a genuine platinum-inspired design rather than a simple inversion of colors.
+
+Avoid unnecessary dependencies and excessive client-side rendering.
+
+Keep project data, personal information, theme tokens, and presentation components separated.
+
+## 11. What not to create
+
+Do not create:
+
+- A generic developer portfolio template.
+- A terminal-themed hacker website.
+- A neon-heavy gaming website.
+- A generic AI-generated SaaS landing page.
+- A website filled with glassmorphism cards.
+- An overwhelming collection of programming language logos.
+- Fake statistics or testimonials.
+- Fictional professional achievements.
+- A website that prioritizes visual effects over usability.
+
+Avoid making every section look like a collection of rounded rectangular cards. Use editorial composition, asymmetrical layouts, full-width sections, architectural grids, and deliberate whitespace.
+
+## 12. Creative freedom
+
+You have creative freedom to interpret my identity, provided that you preserve the established brand colors, engineering philosophy, technical interests, and preference for sophisticated visual design.
+
+Surprise me with an original visual concept.
+
+Do not simply follow familiar portfolio design patterns.
+
+Think carefully about how the website can express who I am without needing to explicitly describe every personality trait.
+
+The final experience should communicate that Razeth is someone who appreciates complexity, masters details, challenges conventions, and brings engineering and aesthetics together.
+
+The website should feel unmistakably personal, technically credible, visually memorable, and timeless.
+
+Now design and implement the complete landing page.
+
+## **9. The direction I would choose for you**
+
+[A stunning view of an abstract architectural sculpture featuring sharp angles and metallic surfaces set against a dramatic atmospheric backdrop, showcasing modern design elegance in an ethereal landscape | Premium Stock Video Footage](https://images.openai.com/static-rsc-4/fZ3wbTmbP5VvdHnxsB357CRzB_DStEbGpumUsOzgoBRJg_CROlKROrcR_7smgJm8l7X0sNGiXk1DfmcEEDBOyKB_yt77bIll7RO9xwCwD8IYe7BFp7-CsbNGzZvcka-34DasM9iQx6T5ZqrwpbrO4_wLYTmPMMQpkyyYqJGx2GI?purpose=inline)
+
+[Auriga Space | Communication Arts](https://images.openai.com/static-rsc-4/xZcH0pLagx3vG_31cuLgGB9Smni2rbuFCWlex4M1o28bQ3CNqnsOdNIildv0neG4CWPF3OoWQwJeu9xpJiKkuRZoauGNLeKheSnINNbazW1Fg4JsM1QMSbSzMDB83-G1luvFVI--VoMW7O_QuuTZW6JGqazmmO_nPXWUatZS0Yo?purpose=inline)
+
+[Earth Atmosphere From Space Wallpaper, HD Artist 4K Wallpapers, Images and Background - Wallpapers Den](https://images.openai.com/static-rsc-4/m-PL9BjPJN6-i0VUF0AjhMOT3xwTQXPw-Ev_Zbz2p_VWFuPQX6ANGuAKDJoJb1Db6Sn64fyHA-tacPSaFtjuwbesxpdGtq_lLfZFqTxoZagPxx4ue8JkaWubWeoE-oCtOqyotPV_n4EUFZ82C5iiPS5JU6tdtGL3SF62UDD4hRs?purpose=inline)
+
+13
+
+I would aim for a visual balance of approximately:
+
+Luxury minimalism
+
+35%
+
+Futuristic technology
+
+25%
+
+Engineering and architecture
+
+20%
+
+Cinematic science fiction
+
+15%
+
+Experimental creativity
+
+5%
+
+These percentages are creative recommendations, not measured personality traits.
+
+I would also upload your **original Razeth SVG logo** alongside the prompt in Google AI Studio. That will help prevent it from generating a different monogram or incorrectly interpreting your established identity.
+
+Ultimately, your landing page should not simply tell visitors which programming languages you know. It should communicate **how you think, how you create, what you value, and why you approach engineering differently.**
