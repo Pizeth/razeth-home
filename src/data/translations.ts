@@ -12,6 +12,7 @@ export interface Translations {
     expertise: string;
     projects: string;
     lab: string;
+    playground: string;
     contact: string;
     searchPlaceholder: string;
     searchEmpty: string;
@@ -76,6 +77,22 @@ export interface Translations {
       duration: string;
     };
   };
+  playground: {
+    eyebrow: string;
+    headline: string;
+    subcopy: string;
+    hint: string;
+    slapShot: string;
+    sourceCode: string;
+    recentDrafts: string;
+    hide: string;
+    tabs: {
+      pond: string;
+      activities: string;
+      customize: string;
+      history: string;
+    };
+  };
   contact: {
     eyebrow: string;
     headline: string;
@@ -114,6 +131,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       expertise: 'Expertise',
       projects: 'Projects',
       lab: 'Lab',
+      playground: 'Playground',
       contact: 'Contact',
       searchPlaceholder: 'Search site…',
       searchEmpty: 'No matching sections, projects, or skills.',
@@ -188,8 +206,25 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         duration: 'Duration Parser',
       },
     },
+    playground: {
+      eyebrow: '05. Playground',
+      headline: 'A quiet frozen pond while you think.',
+      subcopy:
+        'Integrated live from Skatepad (Christmas-Text-Area) — write a note, tap the ice, trigger winter activities, switch palettes, or toggle synthesized frost audio.',
+      hint: 'Leave the box empty to watch seven winter friends skate, fish, build an igloo, and trim the tree.',
+      slapShot: 'Slap shot',
+      sourceCode: 'Source',
+      recentDrafts: 'Recent drafts',
+      hide: 'Hide',
+      tabs: {
+        pond: 'Pond',
+        activities: 'Activities',
+        customize: 'Customize',
+        history: 'History',
+      },
+    },
     contact: {
-      eyebrow: '05. Contact',
+      eyebrow: '06. Contact',
       headline: "Let's build something meaningful.",
       subcopy:
         'Reach out to discuss architecture, complex systems engineering, or collaborative projects.',
@@ -226,6 +261,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       expertise: 'ជំនាញ',
       projects: 'គម្រោង',
       lab: 'ពិសោធន៍',
+      playground: 'កន្លែងលេង',
       contact: 'ទំនាក់ទំនង',
       searchPlaceholder: 'ស្វែងរក…',
       searchEmpty: 'មិនមានលទ្ធផលត្រូវគ្នាទេ។',
@@ -300,8 +336,25 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         duration: 'បំប្លែងថិរវេលា',
       },
     },
+    playground: {
+      eyebrow: '05. កន្លែងលេង',
+      headline: 'ស្រះទឹកកកស្ងប់ស្ងាត់ពេលអ្នកគិត។',
+      subcopy:
+        'ភ្ជាប់ផ្ទាល់ពី Skatepad (Christmas-Text-Area) — សរសេរកំណត់ត្រា ចុចលើទឹកកក បើកសកម្មភាពរដូវរងា ប្ដូរពណ៌ ឬបើកសំឡេងទឹកកក។',
+      hint: 'ទុកប្រអប់ទទេដើម្បីមើលមិត្តរដូវរងាទាំងប្រាំពីរលេងស្គី ស្ទូចត្រី និងតុបតែងដើមឈើ។',
+      slapShot: 'វាយកូនគោល',
+      sourceCode: 'កូដប្រភព',
+      recentDrafts: 'សេចក្ដីព្រាងថ្មីៗ',
+      hide: 'លាក់',
+      tabs: {
+        pond: 'ស្រះទឹកកក',
+        activities: 'សកម្មភាព',
+        customize: 'កែតម្រូវ',
+        history: 'ប្រវត្តិ',
+      },
+    },
     contact: {
-      eyebrow: '05. ទំនាក់ទំនង',
+      eyebrow: '06. ទំនាក់ទំនង',
       headline: 'រួមគ្នាបង្កើតអ្វីដែលមានន័យ។',
       subcopy: 'ទាក់ទងដើម្បីពិភាក្សាអំពីស្ថាបត្យកម្ម ប្រព័ន្ធស្មុគស្មាញ ឬគម្រោងសហការ។',
       github: 'GitHub',
@@ -336,6 +389,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       expertise: 'Expertise',
       projects: 'Projets',
       lab: 'Labo',
+      playground: 'Terrain',
       contact: 'Contact',
       searchPlaceholder: 'Rechercher…',
       searchEmpty: 'Aucun résultat correspondant.',
@@ -410,8 +464,25 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         duration: 'Analyseur de durée',
       },
     },
+    playground: {
+      eyebrow: '05. Terrain de jeu',
+      headline: 'Un étang gelé paisible pendant que vous pensez.',
+      subcopy:
+        'Intégré en direct depuis Skatepad (Christmas-Text-Area) — écrivez une note, touchez la glace, déclenchez des activités hivernales ou activez l’audio synthétisé.',
+      hint: 'Laissez le champ vide pour observer sept amis d’hiver patiner, pêcher et décorer le sapin.',
+      slapShot: 'Lancer frappé',
+      sourceCode: 'Source',
+      recentDrafts: 'Brouillons récents',
+      hide: 'Masquer',
+      tabs: {
+        pond: 'Étang',
+        activities: 'Activités',
+        customize: 'Personnaliser',
+        history: 'Historique',
+      },
+    },
     contact: {
-      eyebrow: '05. Contact',
+      eyebrow: '06. Contact',
       headline: 'Construisons quelque chose d’essentiel.',
       subcopy:
         "Écrivez-moi pour échanger sur l'architecture, les systèmes complexes ou des collaborations.",

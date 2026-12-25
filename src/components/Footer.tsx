@@ -41,6 +41,9 @@ export function Footer({ t, navT }: FooterProps) {
           <a href="#lab" className="hover:text-[var(--ink-primary)] transition-colors">
             {navT.lab}
           </a>
+          <a href="#playground" className="hover:text-[var(--ink-primary)] transition-colors">
+            {navT.playground}
+          </a>
           <a
             href={BRAND.githubUrl}
             target="_blank"

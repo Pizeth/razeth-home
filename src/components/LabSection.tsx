@@ -283,7 +283,9 @@ export function LabSection({ isDark, t, activeTab, onTabChange }: LabSectionProp
   const [activeAsset, setActiveAsset] = useState<'monogram' | 'wordmark'>('monogram');
   const [showCircle, setShowCircle] = useState(true);
   const [showGuides, setShowGuides] = useState(true);
-  const [previewSurface, setPreviewSurface] = useState<'obsidian' | 'platinum'>('obsidian');
+  const [previewSurface, setPreviewSurface] = useState<'obsidian' | 'platinum'>(() =>
+    isDark ? 'obsidian' : 'platinum'
+  );
 
   // Experiment 3: Real TypeScript duration parser state
   const [durationInput, setDurationInput] = useState('2d 4h 30m');
@@ -431,8 +433,8 @@ export function LabSection({ isDark, t, activeTab, onTabChange }: LabSectionProp
           {activeTab === 'geometry' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div
-                className={`lg:col-span-7 rounded-2xl neu-inset flex flex-col items-center justify-center p-8 min-h-[340px] relative transition-colors duration-200 ${
-                  previewSurface === 'obsidian' ? 'bg-[#0B0B0D]' : 'bg-[#E8EBF0]'
+                className={`lg:col-span-7 rounded-2xl flex flex-col items-center justify-center p-8 min-h-[340px] relative transition-[background-color,box-shadow,border-color] duration-200 ${
+                  previewSurface === 'obsidian' ? 'neu-preview-obsidian' : 'neu-preview-platinum'
                 }`}
               >
                 {activeAsset === 'monogram' ? (

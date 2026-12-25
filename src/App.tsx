@@ -10,8 +10,10 @@ import { AboutSection } from './components/AboutSection';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { LabSection } from './components/LabSection';
+import { PlaygroundSection } from './components/PlaygroundSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { BackToTop } from './components/BackToTop';
 import { TRANSLATIONS, type Locale } from './data/translations';
 
 const THEME_STORAGE_KEY = 'razeth-theme';
@@ -83,7 +85,7 @@ export default function App() {
       />
       <main className="flex-1">
         <HeroSection isDark={isDark} t={t.hero} />
-        <AboutSection t={t.about} />
+        <AboutSection isDark={isDark} t={t.about} />
         <ExpertiseSection t={t.expertise} />
         <ProjectsSection
           t={t.projects}
@@ -96,9 +98,15 @@ export default function App() {
           activeTab={activeLabTab}
           onTabChange={setActiveLabTab}
         />
+        <PlaygroundSection
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          t={t.playground}
+        />
         <ContactSection t={t.contact} />
       </main>
       <Footer t={t.footer} navT={t.nav} />
+      <BackToTop />
     </div>
   );
 }

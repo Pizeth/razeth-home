@@ -42,20 +42,105 @@ export function Navbar({
   const [searchFocused, setSearchFocused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const [hoveredNavKey, setHoveredNavKey] = useState<string | null>(null);
+  const [activeNavKey, setActiveNavKey] = useState<string>('home');
+
   const searchRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const langRef = useRef<HTMLDivElement | null>(null);
+  const pillHostRef = useRef<HTMLDivElement | null>(null);
+  const pillTargetRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   const navLinks = useMemo(
     () => [
-      { label: t.about, href: '#about' },
-      { label: t.expertise, href: '#expertise' },
-      { label: t.projects, href: '#projects' },
-      { label: t.lab, href: '#lab' },
-      { label: t.contact, href: '#contact' },
+      { key: 'about', label: t.about, href: '#about' },
+      { key: 'expertise', label: t.expertise, href: '#expertise' },
+      { key: 'projects', label: t.projects, href: '#projects' },
+      { key: 'lab', label: t.lab, href: '#lab' },
+      { key: 'playground', label: t.playground, href: '#playground' },
+      { key: 'contact', label: t.contact, href: '#contact' },
     ],
     [t]
   );
+
+  // Track active section; return active pill to 'home' (logo) when at the top of the page
+  useEffect(() => {
+    const sectionIds = ['about', 'expertise', 'projects', 'lab', 'playground', 'contact'];
+    const handleScroll = () => {
+      if (window.scrollY < 160) {
+        setActiveNavKey('home');
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+
+    const els = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!els.length || typeof IntersectionObserver === 'undefined') {
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (window.scrollY < 160) {
+          setActiveNavKey('home');
+          return;
+        }
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) {
+          setActiveNavKey(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
+  }, []);
+
+  const targetNavKey = hoveredNavKey ?? activeNavKey;
+
+  // Position the unified crimson sliding pill across Home logo & nav items
+  useEffect(() => {
+    const hostEl = pillHostRef.current;
+    if (!hostEl) return;
+
+    const measure = () => {
+      const itemEl = pillTargetRefs.current[targetNavKey];
+      if (!itemEl) {
+        hostEl.dataset.pillReady = 'false';
+        return;
+      }
+      const hostRect = hostEl.getBoundingClientRect();
+      const itemRect = itemEl.getBoundingClientRect();
+      if (!itemRect.width || !itemRect.height) {
+        hostEl.dataset.pillReady = 'false';
+        return;
+      }
+      hostEl.style.setProperty('--nav-pill-x', `${itemRect.left - hostRect.left}px`);
+      hostEl.style.setProperty('--nav-pill-y', `${itemRect.top - hostRect.top}px`);
+      hostEl.style.setProperty('--nav-pill-w', `${itemRect.width}px`);
+      hostEl.style.setProperty('--nav-pill-h', `${itemRect.height}px`);
+      hostEl.dataset.pillReady = 'true';
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    ro?.observe(hostEl);
+    Object.values(pillTargetRefs.current).forEach((el) => el && ro?.observe(el));
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure);
+
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [targetNavKey, navLinks]);
 
   const searchIndex = useMemo<SearchEntry[]>(() => {
     const sections: SearchEntry[] = [
@@ -109,6 +194,14 @@ export function Navbar({
         keywords: 'lab duration parser typescript utility time',
         href: '#lab',
         labTab: 'duration',
+      },
+      {
+        id: 'sec-playground',
+        group: 'section',
+        title: `${t.playground} · Skatepad`,
+        subtitle: 'Interactive frozen pond textarea playground',
+        keywords: 'playground skatepad christmas text area frozen pond hockey santa igloo',
+        href: '#playground',
       },
       {
         id: 'sec-contact',
@@ -216,12 +309,25 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full neu-nav">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Zone 1: Original Razeth monogram + plain text RΛZΞTH */}
+      <div
+        ref={pillHostRef}
+        onMouseLeave={() => setHoveredNavKey(null)}
+        className="header-pill-host relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
+      >
+        <span className="nav-moving-pill hidden lg:block" aria-hidden="true" />
+
+        {/* Zone 1: Original Razeth monogram + plain text RΛZΞTH (default active Home pill) */}
         <a
           href="#home"
+          ref={(el) => {
+            pillTargetRefs.current.home = el;
+          }}
+          onMouseEnter={() => setHoveredNavKey('home')}
+          onFocus={() => setHoveredNavKey('home')}
+          onBlur={() => setHoveredNavKey(null)}
+          onClick={() => setActiveNavKey('home')}
           aria-label="RAZETH Home"
-          className="inline-flex items-center gap-2.5 text-[var(--ink-primary)] whitespace-nowrap shrink-0 py-1"
+          className="relative z-10 inline-flex items-center gap-2.5 text-[var(--ink-primary)] whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full"
         >
           <RazethMark size={28} className="shrink-0" />
           <span className="font-display text-[15px] font-bold tracking-[0.26em]">
@@ -230,16 +336,33 @@ export function Navbar({
         </a>
 
         {/* Zone 2: Concise single-line nav links */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 shrink-0">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[13px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline-offset-8 decoration-[var(--accent-main)] hover:underline transition-colors duration-150 whitespace-nowrap shrink-0"
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav
+          aria-label="Primary"
+          className="relative hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0"
+        >
+          {navLinks.map((link) => {
+            const isHighlighted = targetNavKey === link.key;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                ref={(el) => {
+                  pillTargetRefs.current[link.key] = el;
+                }}
+                onMouseEnter={() => setHoveredNavKey(link.key)}
+                onFocus={() => setHoveredNavKey(link.key)}
+                onBlur={() => setHoveredNavKey(null)}
+                onClick={() => setActiveNavKey(link.key)}
+                className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                  isHighlighted
+                    ? 'text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Zone 3: Search bar + Language switcher + Theme toggle */}
