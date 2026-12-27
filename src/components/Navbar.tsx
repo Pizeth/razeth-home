@@ -1,10 +1,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Globe, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { EXPERTISE_DOMAINS, PHILOSOPHY_PRINCIPLES, PROJECTS } from '../data/razethData';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Globe,
+  LayoutGrid,
+  LogIn,
+  Menu,
+  Moon,
+  Search,
+  Sun,
+  X,
+} from 'lucide-react';
+import {
+  BRAND,
+  EXPERTISE_DOMAINS,
+  LOGIN_PORTALS,
+  PHILOSOPHY_PRINCIPLES,
+  PROJECTS,
+  SUBDOMAIN_FAMILY,
+} from '../data/razethData';
 import { LOCALE_OPTIONS, type Locale, type Translations } from '../data/translations';
 import { RazethMark } from './RazethMark';
 
-export type LabTabId = 'atmosphere' | 'geometry' | 'duration';
+export type LabTabId = 'atmosphere' | 'geometry' | 'duration' | 'blueprint' | 'gundam';
 
 interface SearchEntry {
   id: string;
@@ -38,6 +56,8 @@ export function Navbar({
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [sitemapOpen, setSitemapOpen] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -48,8 +68,10 @@ export function Navbar({
   const searchRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const langRef = useRef<HTMLDivElement | null>(null);
+  const sitemapRef = useRef<HTMLDivElement | null>(null);
+  const loginRef = useRef<HTMLDivElement | null>(null);
   const pillHostRef = useRef<HTMLDivElement | null>(null);
-  const pillTargetRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const pillTargetRefs = useRef<Record<string, HTMLElement | null>>({});
 
   const navLinks = useMemo(
     () => [
@@ -63,47 +85,56 @@ export function Navbar({
     [t]
   );
 
-  // Track active section; return active pill to 'home' (logo) when at the top of the page
+  // Deterministic scroll-spy that tracks sections of any height (including tall #projects)
   useEffect(() => {
     const sectionIds = ['about', 'expertise', 'projects', 'lab', 'playground', 'contact'];
-    const handleScroll = () => {
+    let rafId = 0;
+
+    const computeActiveSection = () => {
+      rafId = 0;
       if (window.scrollY < 160) {
         setActiveNavKey('home');
+        return;
       }
+
+      const docEl = document.documentElement;
+      if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 64) {
+        setActiveNavKey(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      const probeY = Math.max(96, Math.min(window.innerHeight * 0.3, 280));
+      let current = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          current = id;
+        }
+      }
+
+      setActiveNavKey(current);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
 
-    const els = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (!els.length || typeof IntersectionObserver === 'undefined') {
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
+    const scheduleUpdate = () => {
+      if (rafId !== 0) return;
+      rafId = window.requestAnimationFrame(computeActiveSection);
+    };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 160) {
-          setActiveNavKey('home');
-          return;
-        }
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveNavKey(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
-    );
-    els.forEach((el) => observer.observe(el));
+    computeActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
     };
   }, []);
 
-  const targetNavKey = hoveredNavKey ?? activeNavKey;
+  const targetNavKey = hoveredNavKey ?? (sitemapOpen ? 'sitemap' : activeNavKey);
 
   // Position the unified crimson sliding pill across Home logo & nav items
   useEffect(() => {
@@ -196,6 +227,24 @@ export function Navbar({
         labTab: 'duration',
       },
       {
+        id: 'sec-lab-bp',
+        group: 'section',
+        title: `${t.lab} · GN-001R Blueprint`,
+        subtitle: 'Interactive exploded-view GN Drive CAD schematic',
+        keywords: 'lab gn drive blueprint exploded view gundam schematic cad trans-am',
+        href: '#lab',
+        labTab: 'blueprint',
+      },
+      {
+        id: 'sec-lab-gundam',
+        group: 'section',
+        title: `${t.lab} · Razeth Astray Exia`,
+        subtitle: 'Interactive Exia × Astray Mobile Suit hangar showcase',
+        keywords: 'lab gundam exia astray red frame mbf-gn01r mobile suit trans-am sword katana gerbera hangar',
+        href: '#lab',
+        labTab: 'gundam',
+      },
+      {
         id: 'sec-playground',
         group: 'section',
         title: `${t.playground} · Skatepad`,
@@ -263,10 +312,15 @@ export function Navbar({
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setLangOpen(false);
+        setSitemapOpen(false);
+        setLoginOpen(false);
         setSearchFocused(false);
         searchInputRef.current?.blur();
       } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setLangOpen(false);
+        setSitemapOpen(false);
+        setLoginOpen(false);
         searchInputRef.current?.focus();
         setSearchFocused(true);
       }
@@ -278,6 +332,12 @@ export function Navbar({
       }
       if (langRef.current && !langRef.current.contains(target)) {
         setLangOpen(false);
+      }
+      if (sitemapRef.current && !sitemapRef.current.contains(target)) {
+        setSitemapOpen(false);
+      }
+      if (loginRef.current && !loginRef.current.contains(target)) {
+        setLoginOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -335,10 +395,10 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Zone 2: Concise single-line nav links */}
+        {/* Zone 2: Concise single-line nav links + Subdomain Family Sitemap dropdown */}
         <nav
           aria-label="Primary"
-          className="relative hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0"
+          className="relative hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0"
         >
           {navLinks.map((link) => {
             const isHighlighted = targetNavKey === link.key;
@@ -352,8 +412,12 @@ export function Navbar({
                 onMouseEnter={() => setHoveredNavKey(link.key)}
                 onFocus={() => setHoveredNavKey(link.key)}
                 onBlur={() => setHoveredNavKey(null)}
-                onClick={() => setActiveNavKey(link.key)}
-                className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
+                onClick={() => {
+                  setActiveNavKey(link.key);
+                  setSitemapOpen(false);
+                  setLoginOpen(false);
+                }}
+                className={`relative z-10 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   isHighlighted
                     ? 'text-[var(--ink-primary)]'
                     : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
@@ -363,12 +427,116 @@ export function Navbar({
               </a>
             );
           })}
+
+          {/* Sitemap (Razeth Subdomain Family dropdown) */}
+          <div ref={sitemapRef} className="relative">
+            <button
+              type="button"
+              ref={(el) => {
+                pillTargetRefs.current.sitemap = el;
+              }}
+              onMouseEnter={() => setHoveredNavKey('sitemap')}
+              onFocus={() => setHoveredNavKey('sitemap')}
+              onBlur={() => setHoveredNavKey(null)}
+              onClick={() => {
+                setSitemapOpen((prev) => !prev);
+                setLoginOpen(false);
+                setLangOpen(false);
+                setSearchFocused(false);
+              }}
+              aria-expanded={sitemapOpen}
+              aria-haspopup="menu"
+              className={`relative z-10 inline-flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                targetNavKey === 'sitemap' || sitemapOpen
+                  ? 'text-[var(--ink-primary)]'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+              <span>{t.sitemap}</span>
+              <ChevronDown
+                className={`w-3 h-3 transition-transform duration-200 ${sitemapOpen ? 'rotate-180' : ''}`}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </button>
+
+            {sitemapOpen && (
+              <div
+                role="menu"
+                aria-label={t.sitemapTitle}
+                className="absolute right-0 mt-3 w-[336px] rounded-2xl neu-surface p-2.5 z-50"
+              >
+                <div className="px-2.5 pt-1.5 pb-2.5 border-b border-[var(--border-hairline)]">
+                  <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-main)]">
+                    {BRAND.domain}
+                  </p>
+                  <p className="font-display text-xs font-semibold text-[var(--ink-primary)] mt-0.5">
+                    {t.sitemapTitle}
+                  </p>
+                  <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">
+                    {t.sitemapSubtitle}
+                  </p>
+                </div>
+
+                <ul className="py-1.5 space-y-1">
+                  {SUBDOMAIN_FAMILY.map((site) => (
+                    <li key={site.id}>
+                      <a
+                        href={site.href}
+                        role="menuitem"
+                        target={site.external ? '_blank' : undefined}
+                        rel={site.external ? 'noopener noreferrer' : undefined}
+                        onClick={() => {
+                          setSitemapOpen(false);
+                          if (site.isCurrent) setActiveNavKey('home');
+                        }}
+                        className={`group flex items-start justify-between gap-3 px-3 py-2.5 rounded-xl transition-all ${
+                          site.isCurrent
+                            ? 'neu-inset-sm text-[var(--ink-primary)]'
+                            : 'hover:bg-[var(--surface-subtle)]/65 text-[var(--ink-secondary)]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                site.isCurrent || site.badge === 'Live'
+                                  ? 'bg-[var(--accent-main)] shadow-[0_0_8px_var(--accent-main)]'
+                                  : 'bg-[var(--ink-muted)]/50'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <p className="text-xs font-semibold text-[var(--ink-primary)] truncate">
+                              {site.name}
+                            </p>
+                          </div>
+                          <p className="font-mono text-[10.5px] text-[var(--accent-main)] truncate mt-0.5 pl-3.5">
+                            {site.host}
+                          </p>
+                          <p className="text-[11px] text-[var(--ink-muted)] leading-snug mt-0.5 pl-3.5">
+                            {site.description}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--ink-muted)] group-hover:text-[var(--accent-main)] shrink-0 mt-0.5 transition-colors">
+                          {site.isCurrent ? t.currentSite : site.badge}
+                          {site.external && (
+                            <ArrowUpRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+                          )}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Zone 3: Search bar + Language switcher + Theme toggle */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Zone 3: Search bar + Language switcher + Theme toggle + Login menu */}
+        <div className="flex items-center gap-2 shrink-0">
           {/* Desktop / Tablet neumorphic search bar */}
-          <div ref={searchRef} className="relative hidden md:block w-44 xl:w-56">
+          <div ref={searchRef} className="relative hidden md:block w-36 xl:w-44 2xl:w-52">
             <label htmlFor="nav-search" className="sr-only">
               {t.searchPlaceholder}
             </label>
@@ -472,11 +640,16 @@ export function Navbar({
           <div ref={langRef} className="relative hidden sm:block">
             <button
               type="button"
-              onClick={() => setLangOpen((prev) => !prev)}
+              onClick={() => {
+                setLangOpen((prev) => !prev);
+                setSitemapOpen(false);
+                setLoginOpen(false);
+                setSearchFocused(false);
+              }}
               aria-expanded={langOpen}
               aria-haspopup="listbox"
               aria-label={t.languageLabel}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl neu-btn text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl neu-btn text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Globe className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={1.85} aria-hidden="true" />
               <span className="font-mono text-[11px]">{activeLocaleObj.short}</span>
@@ -526,15 +699,90 @@ export function Navbar({
             onClick={onToggleTheme}
             aria-label={isDark ? t.themeToLight : t.themeToDark}
             title={isDark ? t.themeToLight : t.themeToDark}
-            className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl neu-btn text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl neu-btn text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isDark ? (
               <Sun className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
             ) : (
               <Moon className="w-3.5 h-3.5 shrink-0" strokeWidth={1.85} aria-hidden="true" />
             )}
-            <span className="hidden xl:inline">{isDark ? t.themeLabelDark : t.themeLabelLight}</span>
+            <span className="hidden 2xl:inline">{isDark ? t.themeLabelDark : t.themeLabelLight}</span>
           </button>
+
+          {/* Login portal menu dropdown */}
+          <div ref={loginRef} className="relative hidden sm:block">
+            <button
+              type="button"
+              onClick={() => {
+                setLoginOpen((prev) => !prev);
+                setSitemapOpen(false);
+                setLangOpen(false);
+                setSearchFocused(false);
+              }}
+              aria-expanded={loginOpen}
+              aria-haspopup="menu"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl neu-btn text-[var(--ink-primary)] text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer border border-[var(--accent-main)]/25 hover:border-[var(--accent-main)]/55 transition-colors"
+            >
+              <LogIn className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span>{t.login}</span>
+              <ChevronDown
+                className={`w-3 h-3 text-[var(--ink-muted)] transition-transform duration-150 ${loginOpen ? 'rotate-180' : ''}`}
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </button>
+
+            {loginOpen && (
+              <div
+                role="menu"
+                aria-label={t.loginTitle}
+                className="absolute right-0 mt-2.5 w-72 rounded-2xl neu-surface p-2.5 z-50"
+              >
+                <div className="px-2.5 pt-1.5 pb-2.5 border-b border-[var(--border-hairline)]">
+                  <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-main)]">
+                    RΛZΞTH · AUTH
+                  </p>
+                  <p className="font-display text-xs font-semibold text-[var(--ink-primary)] mt-0.5">
+                    {t.loginTitle}
+                  </p>
+                  <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">
+                    {t.loginSubtitle}
+                  </p>
+                </div>
+
+                <ul className="py-1.5 space-y-1">
+                  {LOGIN_PORTALS.map((portal) => (
+                    <li key={portal.id}>
+                      <a
+                        href={portal.href}
+                        role="menuitem"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setLoginOpen(false)}
+                        className="group flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-xl hover:bg-[var(--surface-subtle)]/65 transition-all"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-main)] transition-colors truncate">
+                            {portal.title}
+                          </p>
+                          <p className="font-mono text-[10.5px] text-[var(--ink-muted)] truncate mt-0.5">
+                            {portal.host}
+                          </p>
+                          <p className="text-[11px] text-[var(--ink-muted)] leading-snug mt-0.5">
+                            {portal.description}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[var(--accent-main)] shrink-0 mt-0.5">
+                          {portal.badge}
+                          <ArrowUpRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
 
           {/* Mobile menu toggle */}
           <button
@@ -605,6 +853,65 @@ export function Navbar({
                 {link.label}
               </a>
             ))}
+          </div>
+
+          {/* Mobile Sitemap (Subdomain Family) */}
+          <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2">
+            <p className="px-3 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-main)]">
+              {t.sitemapTitle}
+            </p>
+            <div className="grid gap-1.5">
+              {SUBDOMAIN_FAMILY.map((site) => (
+                <a
+                  key={site.id}
+                  href={site.href}
+                  target={site.external ? '_blank' : undefined}
+                  rel={site.external ? 'noopener noreferrer' : undefined}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs transition-colors ${
+                    site.isCurrent
+                      ? 'neu-inset-sm text-[var(--ink-primary)]'
+                      : 'hover:bg-[var(--surface-subtle)]/40 text-[var(--ink-secondary)]'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="font-semibold text-[var(--ink-primary)] truncate">{site.name}</p>
+                    <p className="font-mono text-[10.5px] text-[var(--accent-main)] truncate">
+                      {site.host}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--ink-muted)] shrink-0">
+                    {site.isCurrent ? t.currentSite : site.badge}
+                    {site.external && <ArrowUpRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Login Portals */}
+          <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2">
+            <p className="px-3 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-main)]">
+              {t.loginTitle}
+            </p>
+            <div className="grid sm:grid-cols-3 gap-2">
+              {LOGIN_PORTALS.map((portal) => (
+                <a
+                  key={portal.id}
+                  href={portal.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl neu-btn text-xs font-medium text-[var(--ink-primary)]"
+                >
+                  <span className="inline-flex items-center gap-1.5 truncate">
+                    <LogIn className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={2} aria-hidden="true" />
+                    <span className="truncate">{portal.title}</span>
+                  </span>
+                  <ArrowUpRight className="w-3 h-3 text-[var(--ink-muted)] shrink-0" strokeWidth={2} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="pt-2 border-t border-[var(--border-hairline)] flex items-center gap-2 sm:hidden">

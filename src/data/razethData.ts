@@ -17,6 +17,101 @@ export const BRAND = {
   isEmailPlaceholder: true,
 } as const;
 
+export interface SubdomainEntry {
+  id: string;
+  host: string;
+  name: string;
+  description: string;
+  href: string;
+  badge: string;
+  isCurrent?: boolean;
+  external?: boolean;
+}
+
+export const SUBDOMAIN_FAMILY: SubdomainEntry[] = [
+  {
+    id: 'root',
+    host: 'razeth.com',
+    name: 'Razeth Hub',
+    description: 'Engineering portfolio, interactive lab & visual identity',
+    href: '#home',
+    badge: 'Current',
+    isCurrent: true,
+  },
+  {
+    id: 'hrd',
+    host: 'hr.razeth.com/hrd',
+    name: 'HRD Platform',
+    description: 'Civil-service human resource & organization portal',
+    href: BRAND.hrdUrl,
+    badge: 'Live',
+    external: true,
+  },
+  {
+    id: 'auth',
+    host: 'auth.razeth.com',
+    name: 'Identity & SSO',
+    description: 'Unified Better Auth, OAuth 2.0 & OIDC access gateway',
+    href: 'https://auth.razeth.com',
+    badge: 'SSO',
+    external: true,
+  },
+  {
+    id: 'pos',
+    host: 'pos.razeth.com',
+    name: 'Pharmacy & POS',
+    description: 'Multi-store inventory, batch ledger & branch POS suite',
+    href: 'https://pos.razeth.com',
+    badge: 'SaaS',
+    external: true,
+  },
+  {
+    id: 'docs',
+    host: 'docs.razeth.com',
+    name: 'Architecture Notes',
+    description: 'System design specs, TypeScript utilities & conventions',
+    href: 'https://docs.razeth.com',
+    badge: 'Docs',
+    external: true,
+  },
+];
+
+export interface LoginPortalEntry {
+  id: string;
+  title: string;
+  host: string;
+  description: string;
+  href: string;
+  badge: string;
+}
+
+export const LOGIN_PORTALS: LoginPortalEntry[] = [
+  {
+    id: 'hrd-login',
+    title: 'HRD Portal Sign In',
+    host: 'hr.razeth.com/hrd',
+    description: 'Sign in to the live HRD workspace',
+    href: BRAND.hrdUrl,
+    badge: 'Live',
+  },
+  {
+    id: 'sso-login',
+    title: 'Razeth Identity (SSO)',
+    host: 'auth.razeth.com',
+    description: 'Unified OIDC & Better Auth access',
+    href: 'https://auth.razeth.com',
+    badge: 'OIDC',
+  },
+  {
+    id: 'pos-login',
+    title: 'Pharmacy Console',
+    host: 'pos.razeth.com',
+    description: 'Branch POS & warehouse administration',
+    href: 'https://pos.razeth.com',
+    badge: 'Admin',
+  },
+];
+
 export const HERO_PILLARS = [
   { index: '01', label: 'Architecture', statement: 'Systems that scale' },
   { index: '02', label: 'Engineering', statement: 'Precision by design' },

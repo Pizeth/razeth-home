@@ -580,6 +580,68 @@ input[type="range"].studio-slider::-moz-range-thumb {
   filter: brightness(1.04) contrast(1.02);
 }
 
+.gundam-tech-aura {
+  opacity: 0.65;
+  transition: opacity 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gundam-frame:hover .gundam-tech-aura {
+  opacity: 1;
+}
+
+.gundam-hud-cw {
+  animation: gundam-border-rotate 28s linear infinite;
+}
+
+.gundam-hud-ccw {
+  animation: gundam-border-rotate 18s linear infinite reverse;
+}
+
+@keyframes gundam-scan-sweep {
+  0% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 520%, 0);
+    opacity: 0;
+  }
+}
+
+.gundam-tech-scanline {
+  will-change: transform, opacity;
+  animation: gundam-scan-sweep 5.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes gundam-gn-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.92;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--gn-mist-x, 6px), var(--gn-mist-y, -100px), 0) scale(0.2);
+  }
+}
+
+.gundam-gn-mote {
+  will-change: transform, opacity;
+  animation: gundam-gn-rise var(--gn-mist-dur, 4.8s) ease-out infinite;
+  animation-delay: var(--gn-mist-delay, 0s);
+}
+
 @keyframes gundam-border-rotate {
   0% {
     transform: rotate(0deg);
@@ -735,6 +797,128 @@ input[type="range"].studio-slider::-moz-range-thumb {
   box-shadow: 0 0 18px var(--gn-glow), inset 0 0 12px var(--gn-glow);
   pointer-events: none;
   animation: gn-shockwave-expand 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* GN-001R Exploded-View CAD Blueprint animations */
+@keyframes gn-bp-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+.gn-bp-dash-fwd {
+  animation: gn-bp-dash-flow var(--bp-stream-dur, 2.8s) linear infinite;
+}
+
+.gn-bp-dash-rev {
+  animation: gn-bp-dash-flow var(--bp-stream-dur, 2.8s) linear infinite reverse;
+}
+
+@keyframes gn-bp-breathe {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.gn-bp-pulse {
+  animation: gn-bp-breathe var(--bp-pulse-dur, 3s) ease-in-out infinite;
+}
+
+@keyframes gn-bp-stream-forward {
+  0% {
+    opacity: 0;
+    transform: translateX(0px) scale(0.5);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(285px) scale(0.25);
+  }
+}
+
+@keyframes gn-bp-stream-rear {
+  0% {
+    opacity: 0;
+    transform: translateX(0px) scale(0.5);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-295px) scale(0.25);
+  }
+}
+
+.gn-bp-stream-fwd {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gn-bp-stream-forward var(--bp-stream-dur, 2.8s) ease-out infinite;
+}
+
+.gn-bp-stream-aft {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gn-bp-stream-rear var(--bp-stream-dur, 2.8s) ease-out infinite;
+}
+
+/* GNY-001R Mobile Suit Hangar Showcase animations */
+@keyframes gundam-hotspot-sonar {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.gundam-hotspot-ping {
+  animation: gundam-hotspot-sonar 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.gundam-suit-ring-cw {
+  animation: gundam-border-rotate var(--suit-ring-dur, 26s) linear infinite;
+}
+
+.gundam-suit-ring-ccw {
+  animation: gundam-border-rotate calc(var(--suit-ring-dur, 26s) * 0.65) linear infinite reverse;
+}
+
+@keyframes gundam-transam-pulse {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.gundam-transam-wash {
+  animation: gundam-transam-pulse 1.5s ease-in-out infinite;
+}
+
+.gundam-showcase-transam::before {
+  animation-duration: 1.9s;
 }
 
 @media (prefers-reduced-motion: reduce) {

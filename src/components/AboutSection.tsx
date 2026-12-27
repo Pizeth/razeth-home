@@ -11,8 +11,9 @@ import {
 import { PHILOSOPHY_PRINCIPLES, WORKING_TRAITS } from '../data/razethData';
 import type { Translations } from '../data/translations';
 import { GNDrive } from './GNDrive';
-import razethGundamHeadDark from '../assets/images/razeth_gundam_dark_v4_1798300563646.jpg';
-import razethGundamHeadLight from '../assets/images/razeth_gundam_light_v5_1798300565572.jpg';
+import { GundamTechBackdrop } from './GundamTechBackdrop';
+import razethGundamHeadDark from '../assets/images/razeth-gundam-head-dark.webp';
+import razethGundamHeadLight from '../assets/images/razeth-gundam-head-light.webp';
 
 interface TraitVisualMeta {
   index: string;
@@ -216,15 +217,16 @@ export function AboutSection({ t, isDark }: AboutSectionProps) {
             {/* Sculpted Razeth GN-001R Gundam head display frame with rotating crimson border */}
             <figure className="group gundam-frame w-full max-w-[260px]">
               <div className="gundam-frame-inner p-3">
-                <div className="relative rounded-2xl overflow-hidden bg-[#e8ebf0] dark:bg-[#1a1c22] aspect-square border border-black/5 dark:border-white/5 transition-colors duration-300">
-                  <div className="gundam-zoom w-full h-full">
+                <div className="relative rounded-2xl overflow-hidden bg-[var(--surface-base)] aspect-square flex items-center justify-center transition-colors duration-300">
+                  <GundamTechBackdrop isDark={isDark} />
+                  <div className="gundam-zoom relative z-10 w-full h-full">
                     <div className="gundam-float relative w-full h-full">
                       <img
                         src={razethGundamHeadLight}
                         alt="Razeth GN-001R mecha head emblem in platinum, obsidian, and crimson"
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
+                        className={`absolute inset-0 w-full h-full object-contain drop-shadow-[0_14px_18px_rgba(15,17,21,0.22)] transition-opacity duration-500 ease-out ${
                           isDark ? 'opacity-0 pointer-events-none' : 'opacity-100'
                         }`}
                       />
@@ -233,16 +235,12 @@ export function AboutSection({ t, isDark }: AboutSectionProps) {
                         alt="Razeth GN-001R mecha head emblem in obsidian, platinum, and crimson"
                         loading="lazy"
                         referrerPolicy="no-referrer"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-out ${
+                        className={`absolute inset-0 w-full h-full object-contain drop-shadow-[0_16px_22px_rgba(0,0,0,0.68)] transition-opacity duration-500 ease-out ${
                           isDark ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`}
                       />
                     </div>
                   </div>
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#cfd5df]/35 via-transparent to-transparent dark:from-[#0b0c10]/55"
-                    aria-hidden="true"
-                  />
                 </div>
                 <figcaption className="mt-2.5 px-1.5 flex items-center justify-between font-mono text-[10.5px] tracking-[0.14em] text-[var(--ink-muted)]">
                   <span>GN-001R · RΛZΞTH</span>

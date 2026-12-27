@@ -28,6 +28,13 @@ export interface Translations {
     themeLabelLight: string;
     themeLabelDark: string;
     languageLabel: string;
+    sitemap: string;
+    sitemapTitle: string;
+    sitemapSubtitle: string;
+    currentSite: string;
+    login: string;
+    loginTitle: string;
+    loginSubtitle: string;
   };
   hero: {
     headline: string;
@@ -75,6 +82,8 @@ export interface Translations {
       atmosphere: string;
       geometry: string;
       duration: string;
+      blueprint: string;
+      gundam: string;
     };
   };
   playground: {
@@ -147,6 +156,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       themeLabelLight: 'Obsidian',
       themeLabelDark: 'Platinum',
       languageLabel: 'Select language',
+      sitemap: 'Sitemap',
+      sitemapTitle: 'Razeth Subdomain Family',
+      sitemapSubtitle: 'Connected platforms across razeth.com',
+      currentSite: 'Current',
+      login: 'Login',
+      loginTitle: 'Razeth Access',
+      loginSubtitle: 'Choose a workspace portal to sign in',
     },
     hero: {
       headline: 'Engineering beyond the ordinary.',
@@ -204,6 +220,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         atmosphere: 'Atmospheric Scatter',
         geometry: 'Monogram Ratios',
         duration: 'Duration Parser',
+        blueprint: 'GN-001R Blueprint',
+        gundam: 'MBF-GN01R Suit',
       },
     },
     playground: {
@@ -277,6 +295,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       themeLabelLight: 'Obsidian',
       themeLabelDark: 'Platinum',
       languageLabel: 'ជ្រើសរើសភាសា',
+      sitemap: 'ផែនទីគេហទំព័រ',
+      sitemapTitle: 'ប្រព័ន្ធគេហទំព័រ Razeth',
+      sitemapSubtitle: 'ដែនរងដែលតភ្ជាប់ក្នុង razeth.com',
+      currentSite: 'បច្ចុប្បន្ន',
+      login: 'ចូលគណនី',
+      loginTitle: 'ការចូលប្រើប្រាស់ Razeth',
+      loginSubtitle: 'ជ្រើសរើសប្រព័ន្ធដើម្បីចូលគណនី',
     },
     hero: {
       headline: 'វិស្វកម្មលើសពីធម្មតា។',
@@ -334,6 +359,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         atmosphere: 'បរិយាកាស',
         geometry: 'សមាមាត្រម៉ូណូក្រាម',
         duration: 'បំប្លែងថិរវេលា',
+        blueprint: 'គំនូរបច្ចេកទេស GN-001R',
+        gundam: 'ម៉ូឌែល MBF-GN01R',
       },
     },
     playground: {
@@ -405,6 +432,13 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       themeLabelLight: 'Obsidian',
       themeLabelDark: 'Platinum',
       languageLabel: 'Choisir la langue',
+      sitemap: 'Plan du site',
+      sitemapTitle: 'Écosystème Razeth',
+      sitemapSubtitle: 'Sous-domaines connectés sur razeth.com',
+      currentSite: 'Actuel',
+      login: 'Connexion',
+      loginTitle: 'Accès Razeth',
+      loginSubtitle: 'Choisissez un portail pour vous connecter',
     },
     hero: {
       headline: "L'ingénierie au-delà de l'ordinaire.",
@@ -462,6 +496,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         atmosphere: 'Diffusion atmosphérique',
         geometry: 'Proportions du monogramme',
         duration: 'Analyseur de durée',
+        blueprint: 'Plan GN-001R',
+        gundam: 'Modèle MBF-GN01R',
       },
     },
     playground: {

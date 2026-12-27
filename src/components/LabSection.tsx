@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RazethMark } from './RazethMark';
 import { RazethWordmark } from './RazethWordmark';
+import { GNDriveBlueprint } from './GNDriveBlueprint';
+import { GundamShowcase } from './GundamShowcase';
 
 import type { Translations } from '../data/translations';
 import type { LabTabId } from './Navbar';
@@ -322,6 +324,8 @@ export function LabSection({ isDark, t, activeTab, onTabChange }: LabSectionProp
                 { id: 'atmosphere', label: t.tabs.atmosphere },
                 { id: 'geometry', label: t.tabs.geometry },
                 { id: 'duration', label: t.tabs.duration },
+                { id: 'blueprint', label: t.tabs.blueprint },
+                { id: 'gundam', label: t.tabs.gundam },
               ] as const
             ).map((tab) => {
               const active = activeTab === tab.id;
@@ -761,6 +765,10 @@ export function LabSection({ isDark, t, activeTab, onTabChange }: LabSectionProp
               </div>
             </div>
           )}
+
+          {activeTab === 'blueprint' && <GNDriveBlueprint isDark={isDark} />}
+
+          {activeTab === 'gundam' && <GundamShowcase isDark={isDark} />}
         </div>
       </div>
     </section>
