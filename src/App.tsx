@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar, type LabTabId } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -107,6 +108,7 @@ export default function App() {
       </main>
       <Footer t={t.footer} navT={t.nav} />
       <BackToTop />
+      <SpeedInsights />
     </div>
   );
 }
