@@ -552,18 +552,32 @@ input[type="range"].studio-slider::-moz-range-thumb {
   opacity: 1;
 }
 
-/* Subtle idle float + matching rotating crimson light border for the Gundam head frame */
+/* Subtle idle float + decoupled silky hover zoom + rotating crimson light border for the Gundam head frame */
 @keyframes gundam-hover-float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translateY(-4px);
+    transform: translate3d(0, -4.5px, 0);
   }
 }
 
 .gundam-float {
-  animation: gundam-hover-float 5.2s ease-in-out infinite;
+  will-change: transform;
+  animation: gundam-hover-float 6.4s ease-in-out infinite;
+}
+
+.gundam-zoom {
+  will-change: transform;
+  transform: scale(1) translate3d(0, 0, 0);
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gundam-frame:hover .gundam-zoom {
+  transform: scale(1.055) translate3d(0, -1px, 0);
+  filter: brightness(1.04) contrast(1.02);
 }
 
 @keyframes gundam-border-rotate {
@@ -583,15 +597,15 @@ input[type="range"].studio-slider::-moz-range-thumb {
   background: var(--border-hairline);
   box-shadow: var(--neu-raised);
   transition:
-    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gundam-frame:hover {
-  transform: translateY(-2px);
+  transform: translate3d(0, -3px, 0);
   box-shadow:
     var(--neu-raised-hover),
-    0 0 26px -8px color-mix(in srgb, var(--accent-main) 52%, transparent);
+    0 0 30px -6px color-mix(in srgb, var(--accent-main) 58%, transparent);
 }
 
 .gundam-frame::before {

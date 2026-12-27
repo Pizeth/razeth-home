@@ -238,7 +238,7 @@ export function GNDrive({ isDark }: GNDriveProps) {
             ))}
           </g>
 
-          {/* Outer counter-rotating segmented collar */}
+          {/* Outer counter-rotating segmented collar (6-fold symmetric: 2π*61 / 6 = 63.879) */}
           <g className="gn-spin-cw" style={{ transformOrigin: '120px 100px' }}>
             <circle
               cx="120"
@@ -246,7 +246,7 @@ export function GNDrive({ isDark }: GNDriveProps) {
               r="61"
               stroke={palette.ring}
               strokeWidth="2.4"
-              strokeDasharray="32 16 12 16"
+              strokeDasharray="31.94 12 7.94 12"
               strokeLinecap="round"
               filter="url(#gn-glow-filter)"
             />
@@ -256,12 +256,12 @@ export function GNDrive({ isDark }: GNDriveProps) {
               r="54"
               stroke="var(--ink-muted)"
               strokeWidth="0.9"
-              strokeDasharray="3 9"
+              strokeDasharray="3 11.137"
               opacity="0.7"
             />
           </g>
 
-          {/* Inner rotating turbine aperture blades */}
+          {/* Inner rotating turbine aperture blades (8-fold symmetric: 2π*43 / 8 = 33.7721) */}
           <g className="gn-spin-ccw" style={{ transformOrigin: '120px 100px' }}>
             <circle
               cx="120"
@@ -269,7 +269,8 @@ export function GNDrive({ isDark }: GNDriveProps) {
               r="43"
               stroke={palette.coreBright}
               strokeWidth="1.8"
-              strokeDasharray="18 12"
+              strokeDasharray="20 13.7721"
+              strokeDashoffset="10"
               opacity="0.9"
             />
             {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
@@ -316,7 +317,7 @@ export function GNDrive({ isDark }: GNDriveProps) {
             cx="120"
             cy="100"
             r="27"
-            fill={isDark ? '#12151c' : '#e8ebf0'}
+            fill={isDark ? '#12151c' : '#dce1ea'}
             stroke={palette.ring}
             strokeWidth="2"
           />

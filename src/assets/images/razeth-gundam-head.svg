@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Razeth GN-001R Gundam Head — Stylized Geometric Vector</title>
+  <defs>
+    <!-- Brushed Platinum Gradients -->
+    <linearGradient id="plat-bright" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fb" />
+      <stop offset="48%" stop-color="#d5dbe5" />
+      <stop offset="100%" stop-color="#9aa3b4" />
+    </linearGradient>
+    <linearGradient id="plat-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e5e9f1" />
+      <stop offset="55%" stop-color="#b4bccb" />
+      <stop offset="100%" stop-color="#7c8597" />
+    </linearGradient>
+    <linearGradient id="plat-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b8c0ce" />
+      <stop offset="100%" stop-color="#646d7e" />
+    </linearGradient>
+
+    <!-- Obsidian Gunmetal Gradients -->
+    <linearGradient id="obs-armor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a404e" />
+      <stop offset="45%" stop-color="#1e222b" />
+      <stop offset="100%" stop-color="#0d0f14" />
+    </linearGradient>
+    <linearGradient id="obs-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#262a34" />
+      <stop offset="100%" stop-color="#0b0d12" />
+    </linearGradient>
+
+    <!-- Anodized Metallic Crimson Gradients -->
+    <linearGradient id="crim-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc1940" />
+      <stop offset="50%" stop-color="#a10e2b" />
+      <stop offset="100%" stop-color="#5a0618" />
+    </linearGradient>
+    <linearGradient id="crim-facet-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9163a" />
+      <stop offset="100%" stop-color="#780920" />
+    </linearGradient>
+    <linearGradient id="crim-facet-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b01031" />
+      <stop offset="100%" stop-color="#570617" />
+    </linearGradient>
+
+    <!-- Luminous Crimson Energy Gradients -->
+    <linearGradient id="neon-crimson" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe5ec" />
+      <stop offset="42%" stop-color="#ff4d75" />
+      <stop offset="100%" stop-color="#dc143c" />
+    </linearGradient>
+    <radialGradient id="eye-core" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fff4f7" />
+      <stop offset="45%" stop-color="#ff4d75" />
+      <stop offset="100%" stop-color="#c81034" />
+    </radialGradient>
+
+    <!-- Soft Crimson Glow Filters -->
+    <filter id="glow-soft" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="5" result="blur1" />
+      <feGaussianBlur stdDeviation="2" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-tight" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="2.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-logo-crimson" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="14" result="blur" />
+      <feColorMatrix
+        in="blur"
+        type="matrix"
+        values="1.3 0 0 0 0.15  0 0.35 0 0 0  0 0.45 0 0 0  0 0 0 0.85 0"
+        result="tinted"
+      />
+      <feMerge>
+        <feMergeNode in="tinted" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-logo-platinum" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feComponentTransfer in="blur" result="soft">
+        <feFuncA type="linear" slope="0.55" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="soft" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Side Swept Ear Fins & GN Condenser Housings -->
+  <g id="ear-condensers">
+    <!-- Left Ear Wing & Pod -->
+    <polygon points="104,264 46,200 66,282 100,324" fill="url(#crim-metal)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="104,264 46,200 74,254 102,286" fill="url(#obs-armor)" stroke="#111319" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="94,250 130,224 142,350 108,358 88,308" fill="url(#obs-deep)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <!-- Left Glowing GN Ear Ring -->
+    <ellipse cx="109" cy="296" rx="14" ry="30" fill="#14070b" stroke="#ff2b56" stroke-width="4" filter="url(#glow-soft)" />
+    <ellipse cx="109" cy="296" rx="14" ry="30" fill="none" stroke="#ffd8e2" stroke-width="1.4" />
+    <ellipse cx="109" cy="296" rx="7" ry="18" fill="url(#crim-metal)" opacity="0.7" />
+
+    <!-- Right Ear Wing & Pod -->
+    <polygon points="408,264 466,200 446,282 412,324" fill="url(#crim-metal)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="408,264 466,200 438,254 410,286" fill="url(#obs-armor)" stroke="#111319" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="418,250 382,224 370,350 404,358 424,308" fill="url(#obs-deep)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <!-- Right Glowing GN Ear Ring -->
+    <ellipse cx="403" cy="296" rx="14" ry="30" fill="#14070b" stroke="#ff2b56" stroke-width="4" filter="url(#glow-soft)" />
+    <ellipse cx="403" cy="296" rx="14" ry="30" fill="none" stroke="#ffd8e2" stroke-width="1.4" />
+    <ellipse cx="403" cy="296" rx="7" ry="18" fill="url(#crim-metal)" opacity="0.7" />
+  </g>
+
+  <!-- 2. Main Armored Helmet Dome & Crown -->
+  <g id="helmet-dome">
+    <!-- Upper Side Crimson Vents / Fins -->
+    <polygon points="154,196 168,128 196,158 184,218" fill="url(#crim-metal)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="358,196 344,128 316,158 328,218" fill="url(#crim-metal)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Outer Obsidian Skull Shells -->
+    <path d="M 122,256 C 122,164 176,102 256,102 C 336,102 390,164 390,256 L 368,312 L 144,312 Z" fill="url(#obs-armor)" stroke="#111319" stroke-width="2.5" />
+
+    <!-- Crimson Accent Inner Helmet Ribs -->
+    <path d="M 176,136 C 198,108 228,94 256,94 C 284,94 314,108 336,136 L 314,174 L 198,174 Z" fill="url(#crim-metal)" stroke="#111319" stroke-width="2" />
+
+    <!-- Sculpted Platinum Central Crown Ridge -->
+    <polygon points="256,74 214,98 196,174 256,144" fill="url(#plat-bright)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,74 298,98 316,174 256,144" fill="url(#plat-mid)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <!-- Crown Panel Line Details -->
+    <line x1="219" y1="116" x2="213" y2="136" stroke="#1b1e26" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="293" y1="116" x2="299" y2="136" stroke="#1b1e26" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Forehead Platinum Brow Plates Framing the Medallion -->
+    <polygon points="196,174 256,140 206,192 178,224 166,204" fill="url(#plat-mid)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="316,174 256,140 306,192 334,224 346,204" fill="url(#plat-shade)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+  </g>
+
+  <!-- 3. Recessed Visor Cavity & Fierce Glowing Crimson Eyes -->
+  <g id="eyes-glow">
+    <polygon points="146,272 256,304 366,272 350,334 256,342 162,334" fill="#090a0e" stroke="#111319" stroke-width="2" />
+
+    <!-- Left Glowing Eye -->
+    <polygon points="164,284 228,301 219,318 178,310" fill="url(#eye-core)" filter="url(#glow-soft)" />
+    <polygon points="172,291 221,303 216,312 183,306" fill="#fff2f5" opacity="0.88" />
+
+    <!-- Right Glowing Eye -->
+    <polygon points="348,284 284,301 293,318 334,310" fill="url(#eye-core)" filter="url(#glow-soft)" />
+    <polygon points="340,291 291,303 296,312 329,306" fill="#fff2f5" opacity="0.88" />
+  </g>
+
+  <!-- 4. Faceplate, Cheek Blades & Chin Guard -->
+  <g id="faceplate">
+    <!-- Crimson Under-Eye Trim -->
+    <polygon points="154,318 228,325 224,335 162,331" fill="url(#crim-metal)" />
+    <polygon points="358,318 284,325 288,335 350,331" fill="url(#crim-metal)" />
+
+    <!-- Obsidian Lower Jaw Inner Structure -->
+    <polygon points="132,300 184,330 202,420 162,402 126,344" fill="url(#obs-deep)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="380,300 328,330 310,420 350,402 386,344" fill="url(#obs-deep)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Platinum Faceplate Mask (Left & Right Facets) -->
+    <polygon points="256,316 184,332 198,396 234,420 256,386" fill="url(#plat-bright)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,316 328,332 314,396 278,420 256,386" fill="url(#plat-mid)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Classic Dual Gundam Mask Slits -->
+    <path d="M 232,350 L 256,346 L 280,350 L 278,356 L 256,352 L 234,356 Z" fill="#14171f" />
+    <path d="M 235,363 L 256,359 L 277,363 L 275,369 L 256,365 L 237,369 Z" fill="#14171f" />
+
+    <!-- Swept Platinum Cheek Guard Blades -->
+    <polygon points="132,310 156,318 188,422 174,428 138,360" fill="url(#plat-bright)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="380,310 356,318 324,422 338,428 374,360" fill="url(#plat-shade)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Crimson Cheek Lower Accents -->
+    <polygon points="122,340 138,360 154,398 134,380" fill="url(#crim-metal)" stroke="#111319" stroke-width="1.5" />
+    <polygon points="390,340 374,360 358,398 378,380" fill="url(#crim-metal)" stroke="#111319" stroke-width="1.5" />
+
+    <!-- Sculpted Obsidian & Crimson Chin Guard -->
+    <polygon points="236,388 256,378 276,388 269,444 256,454 243,444" fill="url(#obs-armor)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="256,378 276,388 269,444 256,454" fill="#12151c" opacity="0.65" />
+    <polygon points="244,436 256,444 268,436 265,446 256,454 247,446" fill="url(#crim-metal)" />
+  </g>
+
+  <!-- 5. Sweeping Brushed-Platinum V-Fin Blades -->
+  <g id="v-fin-blades">
+    <!-- Left V-Fin Blade -->
+    <polygon points="210,234 28,96 206,262" fill="url(#crim-metal)" stroke="#111319" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="214,226 28,96 154,220 208,248" fill="url(#plat-bright)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="208,248 154,220 162,248 206,274" fill="url(#plat-shade)" stroke="#111319" stroke-width="1.8" stroke-linejoin="round" />
+    <line x1="164" y1="202" x2="152" y2="232" stroke="#181b22" stroke-width="2.2" />
+
+    <!-- Right V-Fin Blade -->
+    <polygon points="302,234 484,96 306,262" fill="url(#crim-metal)" stroke="#111319" stroke-width="1.8" stroke-linejoin="round" />
+    <polygon points="298,226 484,96 358,220 304,248" fill="url(#plat-bright)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="304,248 358,220 350,248 306,274" fill="url(#plat-shade)" stroke="#111319" stroke-width="1.8" stroke-linejoin="round" />
+    <line x1="348" y1="202" x2="360" y2="232" stroke="#181b22" stroke-width="2.2" />
+  </g>
+
+  <!-- 6. Solid Anodized Metallic Crimson V-Fin Centerpiece -->
+  <g id="v-fin-center-crimson">
+    <polygon points="206,216 256,264 256,318 214,272" fill="url(#crim-facet-l)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="306,216 256,264 256,318 298,272" fill="url(#crim-facet-r)" stroke="#111319" stroke-width="2" stroke-linejoin="round" />
+    <!-- Subtle Metallic Ridge Highlight -->
+    <line x1="256" y1="264" x2="256" y2="314" stroke="#ff6b8a" stroke-width="1.4" opacity="0.55" />
+  </g>
+
+  <!-- 7. Normal Recessed Metallic Crimson V-Chevron Accent (No Glow) -->
+  <g id="v-fin-chevron-recess">
+    <polygon points="214,212 256,253 298,212 291,226 256,261 221,226" fill="url(#crim-metal)" stroke="#111319" stroke-width="1.6" stroke-linejoin="round" />
+    <polyline points="222,219 256,252 290,219" fill="none" stroke="#8a0d26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- 8. Dark Obsidian Forehead Crest + Subtly Glowing Verbatim Razeth Monogram -->
+  <g id="forehead-razeth-logo">
+    <polygon points="256,144 304,192 256,240 208,192" fill="url(#obs-deep)" stroke="#0f1116" stroke-width="3" stroke-linejoin="round" />
+    <polygon points="256,149 299,192 256,235 213,192" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+    <!-- Understated ambient crimson backlight inside the forehead medallion -->
+    <circle cx="256" cy="192" r="32" fill="#dc143c" opacity="0.16" filter="url(#glow-soft)" />
+
+    <!-- Verbatim Razeth R-in-A Logo with subtle crimson & platinum self-illumination (scaled 60x60 centered at 256, 192) -->
+    <g transform="translate(226, 162) scale(0.1171875)">
+      <g filter="url(#glow-logo-crimson)">
+        <circle cx="256" cy="256" r="250" fill="none" stroke="#e01a42" stroke-width="13" />
+        <path fill="#dc1940" d="M213.49,105.77 L293.36,105.77 L293.40,105.77 L298.60,105.94 L256.00,24.00Z M370.93,245.08 L365.92,249.85 L365.83,249.93 L359.76,254.70 L359.67,254.77 L353.09,259.04 L353.00,259.10 L345.93,262.87 L345.84,262.92 L338.29,266.20 L338.20,266.23 L330.18,269.02 L330.10,269.05 L321.63,271.34 L321.55,271.36 L312.65,273.17 L312.58,273.18 L305.16,274.22 L364.98,389.27 L445.90,389.27Z " />
+      </g>
+      <path filter="url(#glow-logo-platinum)" fill="#f2f3f5" d="M81.67,107.02 L54.68,157.86 L297.51,157.86 L301.30,157.95 L304.89,158.21 L308.26,158.64 L311.40,159.24 L314.31,160.02 L316.97,160.98 L319.37,162.12 L321.51,163.44 L323.36,164.94 L324.92,166.63 L326.18,168.50 L327.13,170.56 L327.76,172.81 L328.05,175.24 L328.00,177.87 L327.60,180.69 L326.71,183.74 L325.61,186.66 L324.30,189.45 L322.77,192.08 L321.04,194.55 L319.10,196.86 L316.96,198.99 L314.63,200.93 L312.10,202.68 L309.38,204.22 L306.47,205.56 L303.38,206.67 L300.10,207.55 L296.64,208.19 L293.01,208.58 L289.21,208.71 L160.53,208.71 L66.10,389.27 L147.04,389.27 L207.23,274.09 L293.36,274.09 L303.08,273.26 L312.41,271.95 L321.31,270.14 L329.77,267.85 L337.79,265.06 L345.34,261.78 L352.42,258.00 L358.99,253.72 L365.06,248.95 L370.60,243.68 L375.60,237.90 L380.04,231.62 L383.91,224.84 L387.19,217.55 L389.87,209.75 L391.94,201.45 L393.68,190.81 L394.26,180.71 L393.69,171.15 L392.00,162.18 L389.22,153.80 L385.37,146.03 L380.48,138.91 L374.56,132.44 L367.64,126.66 L359.75,121.57 L350.92,117.21 L341.16,113.60 L330.50,110.75 L318.96,108.69 L306.57,107.44 L293.36,107.02Z " />
+    </g>
+  </g>
+</svg>
