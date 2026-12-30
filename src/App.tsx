@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar, type LabTabId } from './components/Navbar';
@@ -16,10 +16,20 @@ import { PlaygroundSection } from './components/PlaygroundSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { LoginPage } from './components/LoginPage';
 import { TRANSLATIONS, type Locale } from './data/translations';
 
 const THEME_STORAGE_KEY = 'razeth-theme';
 const LANG_STORAGE_KEY = 'razeth-lang';
+
+function isLoginRoute(): boolean {
+  try {
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    return pathname === '/login';
+  } catch {
+    return false;
+  }
+}
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -42,8 +52,29 @@ export default function App() {
     return 'en';
   });
 
+  const [onLoginPage, setOnLoginPage] = useState<boolean>(() => isLoginRoute());
   const [requestedProjectId, setRequestedProjectId] = useState<string | null>(null);
   const [activeLabTab, setActiveLabTab] = useState<LabTabId>('atmosphere');
+
+  useEffect(() => {
+    const onPopState = () => {
+      setOnLoginPage(isLoginRoute());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateTo = useCallback((path: '/' | '/login') => {
+    try {
+      if (window.location.pathname !== path) {
+        window.history.pushState({}, '', path);
+      }
+    } catch {
+      // ignore history errors in restricted frames
+    }
+    setOnLoginPage(path === '/login');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -74,6 +105,24 @@ export default function App() {
 
   const t = TRANSLATIONS[locale];
 
+  if (onLoginPage) {
+    return (
+      <>
+        <LoginPage
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          locale={locale}
+          onChangeLocale={setLocale}
+          t={t.loginPage}
+          navT={t.nav}
+          onBackHome={() => navigateTo('/')}
+        />
+        <Analytics />
+        <SpeedInsights />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
       <Navbar
@@ -84,6 +133,7 @@ export default function App() {
         t={t.nav}
         onOpenProject={setRequestedProjectId}
         onSelectLabTab={setActiveLabTab}
+        onOpenLogin={() => navigateTo('/login')}
       />
       <main className="flex-1">
         <HeroSection isDark={isDark} t={t.hero} />

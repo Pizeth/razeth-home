@@ -43,6 +43,7 @@ interface NavbarProps {
   t: Translations['nav'];
   onOpenProject: (projectId: string) => void;
   onSelectLabTab: (tab: LabTabId) => void;
+  onOpenLogin: () => void;
 }
 
 export function Navbar({
@@ -53,6 +54,7 @@ export function Navbar({
   t,
   onOpenProject,
   onSelectLabTab,
+  onOpenLogin,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -260,6 +262,14 @@ export function Navbar({
         keywords: 'contact email github hr.razeth.com message',
         href: '#contact',
       },
+      {
+        id: 'sec-login',
+        group: 'section',
+        title: `${t.login} · razeth.com/login`,
+        subtitle: 'Main Razeth sign-in page redirecting to app.razeth.com',
+        keywords: 'login sign in auth account razeth.com app.razeth.com workspace',
+        href: '/login',
+      },
     ];
 
     const projectItems: SearchEntry[] = PROJECTS.map((p) => ({
@@ -352,6 +362,10 @@ export function Navbar({
     setSearchFocused(false);
     setMenuOpen(false);
     setQuery('');
+    if (item.href === '/login') {
+      onOpenLogin();
+      return;
+    }
     if (item.labTab) {
       onSelectLabTab(item.labTab);
     }
@@ -753,30 +767,58 @@ export function Navbar({
                 <ul className="py-1.5 space-y-1">
                   {LOGIN_PORTALS.map((portal) => (
                     <li key={portal.id}>
-                      <a
-                        href={portal.href}
-                        role="menuitem"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setLoginOpen(false)}
-                        className="group flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-xl hover:bg-[var(--surface-subtle)]/65 transition-all"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-main)] transition-colors truncate">
-                            {portal.title}
-                          </p>
-                          <p className="font-mono text-[10.5px] text-[var(--ink-muted)] truncate mt-0.5">
-                            {portal.host}
-                          </p>
-                          <p className="text-[11px] text-[var(--ink-muted)] leading-snug mt-0.5">
-                            {portal.description}
-                          </p>
-                        </div>
-                        <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[var(--accent-main)] shrink-0 mt-0.5">
-                          {portal.badge}
-                          <ArrowUpRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-                        </span>
-                      </a>
+                      {portal.internalRoute ? (
+                        <a
+                          href={portal.href}
+                          role="menuitem"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setLoginOpen(false);
+                            onOpenLogin();
+                          }}
+                          className="group flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-xl neu-inset-sm hover:opacity-95 transition-all"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-main)] transition-colors truncate">
+                              {portal.title}
+                            </p>
+                            <p className="font-mono text-[10.5px] text-[var(--accent-main)] truncate mt-0.5">
+                              {portal.host}
+                            </p>
+                            <p className="text-[11px] text-[var(--ink-muted)] leading-snug mt-0.5">
+                              {portal.description}
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-0.5 font-mono text-[10px] font-semibold text-[var(--accent-main)] shrink-0 mt-0.5">
+                            {portal.badge}
+                          </span>
+                        </a>
+                      ) : (
+                        <a
+                          href={portal.href}
+                          role="menuitem"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setLoginOpen(false)}
+                          className="group flex items-start justify-between gap-2.5 px-3 py-2.5 rounded-xl hover:bg-[var(--surface-subtle)]/65 transition-all"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-main)] transition-colors truncate">
+                              {portal.title}
+                            </p>
+                            <p className="font-mono text-[10.5px] text-[var(--ink-muted)] truncate mt-0.5">
+                              {portal.host}
+                            </p>
+                            <p className="text-[11px] text-[var(--ink-muted)] leading-snug mt-0.5">
+                              {portal.description}
+                            </p>
+                          </div>
+                          <span className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[var(--accent-main)] shrink-0 mt-0.5">
+                            {portal.badge}
+                            <ArrowUpRight className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+                          </span>
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -894,23 +936,42 @@ export function Navbar({
             <p className="px-3 font-mono text-[10px] tracking-[0.14em] uppercase text-[var(--accent-main)]">
               {t.loginTitle}
             </p>
-            <div className="grid sm:grid-cols-3 gap-2">
-              {LOGIN_PORTALS.map((portal) => (
-                <a
-                  key={portal.id}
-                  href={portal.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl neu-btn text-xs font-medium text-[var(--ink-primary)]"
-                >
-                  <span className="inline-flex items-center gap-1.5 truncate">
-                    <LogIn className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={2} aria-hidden="true" />
-                    <span className="truncate">{portal.title}</span>
-                  </span>
-                  <ArrowUpRight className="w-3 h-3 text-[var(--ink-muted)] shrink-0" strokeWidth={2} aria-hidden="true" />
-                </a>
-              ))}
+            <div className="grid sm:grid-cols-2 gap-2">
+              {LOGIN_PORTALS.map((portal) =>
+                portal.internalRoute ? (
+                  <a
+                    key={portal.id}
+                    href={portal.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMenuOpen(false);
+                      onOpenLogin();
+                    }}
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl neu-accent-btn text-xs font-semibold text-white"
+                  >
+                    <span className="inline-flex items-center gap-1.5 truncate">
+                      <LogIn className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                      <span className="truncate">{portal.title}</span>
+                    </span>
+                    <span className="font-mono text-[10px] opacity-90 shrink-0">{portal.badge}</span>
+                  </a>
+                ) : (
+                  <a
+                    key={portal.id}
+                    href={portal.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl neu-btn text-xs font-medium text-[var(--ink-primary)]"
+                  >
+                    <span className="inline-flex items-center gap-1.5 truncate">
+                      <LogIn className="w-3.5 h-3.5 text-[var(--accent-main)] shrink-0" strokeWidth={2} aria-hidden="true" />
+                      <span className="truncate">{portal.title}</span>
+                    </span>
+                    <ArrowUpRight className="w-3 h-3 text-[var(--ink-muted)] shrink-0" strokeWidth={2} aria-hidden="true" />
+                  </a>
+                )
+              )}
             </div>
           </div>
 

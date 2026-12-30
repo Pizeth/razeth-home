@@ -1,18 +1,42 @@
+import { useMemo } from 'react';
 import type { ProjectItem } from '../data/razethData';
 import { RazethMark } from './RazethMark';
+import mcsBlueprintSvg from '../assets/images/ministry-of-civil-service-blueprint.svg';
+import {
+  getThemedBlueprintDataUrl,
+  type BlueprintProfile,
+} from '../utils/blueprintProfiles';
 
 interface ProjectSchematicProps {
   type: ProjectItem['schematic'];
+  expanded?: boolean;
+  blueprintProfile?: BlueprintProfile;
 }
+
+const BLUEPRINT_BG_CLASSES: Record<BlueprintProfile, string> = {
+  blueprint: 'bg-[#0b1c36]',
+  obsidian: 'bg-[#0b0b0d]',
+  platinum: 'bg-[#e8ebf0]',
+};
 
 /**
  * Original geometric architectural schematics tailored to each domain.
  * For the 'identity' slot, displays the exact provided Razeth monogram SVG with plain text wordmark.
+ * For the 'hr' slot, displays the symmetrical Ministry of Civil Service building blueprint SVG.
  */
-export function ProjectSchematic({ type }: ProjectSchematicProps) {
+export function ProjectSchematic({
+  type,
+  expanded = false,
+  blueprintProfile = 'blueprint',
+}: ProjectSchematicProps) {
   const stroke = 'var(--border-strong)';
   const accent = 'var(--accent-main)';
   const ink = 'var(--ink-secondary)';
+
+  const hrSrc = useMemo(() => {
+    if (blueprintProfile === 'blueprint') return mcsBlueprintSvg;
+    return getThemedBlueprintDataUrl(blueprintProfile);
+  }, [blueprintProfile]);
 
   if (type === 'identity') {
     return (
@@ -21,6 +45,23 @@ export function ProjectSchematic({ type }: ProjectSchematicProps) {
         <span className="font-display text-xs font-bold tracking-[0.38em] text-[var(--ink-primary)] pl-[0.38em]">
           RΛZΞTH
         </span>
+      </div>
+    );
+  }
+
+  if (type === 'hr') {
+    return (
+      <div
+        className={`w-full ${
+          expanded ? 'aspect-[1200/820]' : 'h-44'
+        } ${BLUEPRINT_BG_CLASSES[blueprintProfile]} border-b border-[var(--border-hairline)] flex items-center justify-center overflow-hidden transition-colors duration-200`}
+      >
+        <img
+          src={hrSrc}
+          alt={`Symmetrical architectural blueprint vector sketch of the Ministry of Civil Service building (${blueprintProfile} profile)`}
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-contain block"
+        />
       </div>
     );
   }
@@ -49,22 +90,6 @@ export function ProjectSchematic({ type }: ProjectSchematicProps) {
             <rect x="242" y="42" width="42" height="14" stroke={stroke} strokeWidth="1" />
             <rect x="242" y="66" width="42" height="14" stroke={stroke} strokeWidth="1" />
             <rect x="242" y="90" width="22" height="10" fill={accent} opacity="0.85" />
-          </>
-        )}
-
-        {type === 'hr' && (
-          <>
-            <rect x="116" y="16" width="88" height="30" stroke={accent} strokeWidth="1.4" />
-            <circle cx="160" cy="31" r="4" fill={accent} />
-            <line x1="160" y1="46" x2="160" y2="70" stroke={stroke} strokeWidth="1" />
-            <line x1="56" y1="70" x2="264" y2="70" stroke={stroke} strokeWidth="1" />
-            {[56, 125, 195, 264].map((cx) => (
-              <g key={cx}>
-                <line x1={cx} y1="70" x2={cx} y2="90" stroke={stroke} strokeWidth="1" />
-                <rect x={cx - 24} y="90" width="48" height="32" stroke={cx === 195 ? ink : stroke} strokeWidth="1.2" />
-                <line x1={cx - 14} y1="106" x2={cx + 14} y2="106" stroke={stroke} strokeWidth="1" />
-              </g>
-            ))}
           </>
         )}
 

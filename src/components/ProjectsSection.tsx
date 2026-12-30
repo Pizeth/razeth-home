@@ -1,8 +1,13 @@
-import { useState, useEffect } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { useState, useEffect, useCallback } from 'react';
+import { ArrowUpRight, Download, X } from 'lucide-react';
 import { PROJECTS, type ProjectCategory, type ProjectItem } from '../data/razethData';
 import type { Translations } from '../data/translations';
 import { ProjectSchematic } from './ProjectSchematic';
+import {
+  BLUEPRINT_PROFILES,
+  getThemedBlueprintSvg,
+  type BlueprintProfile,
+} from '../utils/blueprintProfiles';
 
 interface ProjectsSectionProps {
   t: Translations['projects'];
@@ -17,6 +22,23 @@ export function ProjectsSection({
 }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<ProjectCategory>('all');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [blueprintProfile, setBlueprintProfile] = useState<BlueprintProfile>('blueprint');
+
+  const activeProfileMeta =
+    BLUEPRINT_PROFILES.find((p) => p.id === blueprintProfile) ?? BLUEPRINT_PROFILES[0];
+
+  const handleDownloadBlueprint = useCallback(() => {
+    const svgContent = getThemedBlueprintSvg(blueprintProfile);
+    const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = activeProfileMeta.filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, [blueprintProfile, activeProfileMeta.filename]);
 
   const filters: Array<{ id: ProjectCategory; label: string }> = [
     { id: 'all', label: t.filters.all },
@@ -109,7 +131,10 @@ export function ProjectsSection({
               >
                 <div className="p-3 pb-0">
                   <div className="rounded-2xl overflow-hidden neu-inset-sm">
-                    <ProjectSchematic type={project.schematic} />
+                    <ProjectSchematic
+                      type={project.schematic}
+                      blueprintProfile={blueprintProfile}
+                    />
                   </div>
                 </div>
 
@@ -166,10 +191,58 @@ export function ProjectsSection({
             className="w-full max-w-2xl rounded-3xl neu-surface overflow-hidden max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-3 pb-0">
+            <div className="p-3 pb-0 space-y-3">
               <div className="rounded-2xl overflow-hidden neu-inset-sm">
-                <ProjectSchematic type={activeProject.schematic} />
+                <ProjectSchematic
+                  type={activeProject.schematic}
+                  expanded
+                  blueprintProfile={blueprintProfile}
+                />
               </div>
+
+              {activeProject.schematic === 'hr' && (
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-1">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                    Color profile
+                  </span>
+                  <div
+                    role="tablist"
+                    aria-label="Blueprint color profile"
+                    className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl neu-inset-sm"
+                  >
+                    {BLUEPRINT_PROFILES.map((profile) => {
+                      const isActive = blueprintProfile === profile.id;
+                      const swatchClass =
+                        profile.id === 'blueprint'
+                          ? 'bg-[#0c1f3a] border-[#8ac4ff]'
+                          : profile.id === 'obsidian'
+                            ? 'bg-[#0b0b0d] border-[#ef4444]'
+                            : 'bg-[#e8ebf0] border-[#b91c1c]';
+
+                      return (
+                        <button
+                          key={profile.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          onClick={() => setBlueprintProfile(profile.id)}
+                          className={`inline-flex items-center gap-2 min-h-[34px] px-3 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
+                            isActive
+                              ? 'neu-surface-sm text-[var(--ink-primary)] font-semibold'
+                              : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          <span
+                            className={`w-2.5 h-2.5 rounded-full border-[1.5px] shrink-0 ${swatchClass}`}
+                            aria-hidden="true"
+                          />
+                          <span>{profile.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="p-7 sm:p-8 space-y-6">
@@ -239,17 +312,30 @@ export function ProjectsSection({
                   {t.close}
                 </button>
 
-                {activeProject.externalLink && (
-                  <a
-                    href={activeProject.externalLink.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-xl neu-accent-btn text-white text-sm font-medium whitespace-nowrap"
-                  >
-                    <span>{activeProject.externalLink.label}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {activeProject.schematic === 'hr' && (
+                    <button
+                      type="button"
+                      onClick={handleDownloadBlueprint}
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl neu-btn text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent-main)] whitespace-nowrap cursor-pointer"
+                    >
+                      <Download className="w-4 h-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                      <span>Download SVG ({activeProfileMeta.label})</span>
+                    </button>
+                  )}
+
+                  {activeProject.externalLink && (
+                    <a
+                      href={activeProject.externalLink.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-[42px] px-5 py-2 rounded-xl neu-accent-btn text-white text-sm font-medium whitespace-nowrap"
+                    >
+                      <span>{activeProject.externalLink.label}</span>
+                      <ArrowUpRight className="w-4 h-4 shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

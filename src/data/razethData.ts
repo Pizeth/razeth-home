@@ -8,8 +8,10 @@ export const BRAND = {
     'Built with Purpose. Refined with Precision.',
   ],
   domain: 'razeth.com',
-  hrdUrl: 'https://hr.razeth.com/hrd',
-  hrdLabel: 'hr.razeth.com/hrd',
+  appUrl: 'https://app.razeth.com',
+  appLabel: 'app.razeth.com',
+  hrdUrl: 'https://hr.razeth.com/login',
+  hrdLabel: 'hr.razeth.com/login',
   githubUrl: 'https://github.com/Pizeth',
   githubHandle: 'Pizeth',
   // Configurable placeholders — replace with official contact endpoints when ready
@@ -39,8 +41,17 @@ export const SUBDOMAIN_FAMILY: SubdomainEntry[] = [
     isCurrent: true,
   },
   {
+    id: 'app',
+    host: 'app.razeth.com',
+    name: 'Razeth Workspace',
+    description: 'Primary authenticated Razeth application hub',
+    href: BRAND.appUrl,
+    badge: 'App',
+    external: true,
+  },
+  {
     id: 'hrd',
-    host: 'hr.razeth.com/hrd',
+    host: 'hr.razeth.com/login',
     name: 'HRD Platform',
     description: 'Civil-service human resource & organization portal',
     href: BRAND.hrdUrl,
@@ -83,13 +94,23 @@ export interface LoginPortalEntry {
   description: string;
   href: string;
   badge: string;
+  internalRoute?: '/login';
 }
 
 export const LOGIN_PORTALS: LoginPortalEntry[] = [
   {
+    id: 'razeth-main-login',
+    title: 'Razeth Main Sign In',
+    host: 'razeth.com/login',
+    description: 'Authenticate on razeth.com and continue to app.razeth.com',
+    href: '/login',
+    badge: 'Main',
+    internalRoute: '/login',
+  },
+  {
     id: 'hrd-login',
     title: 'HRD Portal Sign In',
-    host: 'hr.razeth.com/hrd',
+    host: 'hr.razeth.com/login',
     description: 'Sign in to the live HRD workspace',
     href: BRAND.hrdUrl,
     badge: 'Live',
@@ -116,7 +137,7 @@ export const HERO_PILLARS = [
   { index: '01', label: 'Architecture', statement: 'Systems that scale' },
   { index: '02', label: 'Engineering', statement: 'Precision by design' },
   { index: '03', label: 'Creativity', statement: 'Beyond convention' },
-  { index: '04', label: 'Live Subdomain', statement: 'hr.razeth.com/hrd', href: BRAND.hrdUrl },
+  { index: '04', label: 'Live Subdomain', statement: 'hr.razeth.com/login', href: BRAND.hrdUrl },
 ] as const;
 
 export interface Trait {
@@ -351,14 +372,14 @@ export const PROJECTS: ProjectItem[] = [
       'Keeping organizational boundaries strict while maintaining a unified identity and historical record layer. Presented strictly at a conceptual level without implying official endorsement.',
     stack: ['Next.js', 'React', 'RBAC', 'PostgreSQL', 'Vercel'],
     details: [
-      'Decoupled Next.js HRD frontend interface hosted separately on hr.razeth.com/hrd',
+      'Decoupled Next.js HRD frontend interface hosted separately on hr.razeth.com/login',
       'Independent organizational scopes linked to a centralized personnel registry',
       'Cross-organization employment history tracking with auditable transitions',
       'Authorization policies separating administrative visibility by entity boundary',
     ],
     schematic: 'hr',
     externalLink: {
-      label: 'Open hr.razeth.com/hrd',
+      label: 'Open hr.razeth.com/login',
       href: BRAND.hrdUrl,
     },
   },

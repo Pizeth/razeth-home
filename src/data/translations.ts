@@ -131,6 +131,35 @@ export interface Translations {
     copyright: string;
     github: string;
   };
+  loginPage: {
+    backHome: string;
+    eyebrow: string;
+    headline: string;
+    subcopy: string;
+    routeLabel: string;
+    otherPortals: string;
+    signInTitle: string;
+    signInSubtitle: string;
+    setupTitle: string;
+    setupSubtitle: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    passwordLabel: string;
+    passwordPlaceholder: string;
+    confirmPasswordLabel: string;
+    confirmPasswordPlaceholder: string;
+    signInButton: string;
+    signingIn: string;
+    setupButton: string;
+    settingUp: string;
+    redirectingTitle: string;
+    redirectingBody: string;
+    continueNow: string;
+    signOutStay: string;
+    errEmail: string;
+    errPasswordLength: string;
+    errPasswordMismatch: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
@@ -176,7 +205,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { index: '01', label: 'Architecture', statement: 'Systems that scale' },
         { index: '02', label: 'Engineering', statement: 'Precision by design' },
         { index: '03', label: 'Creativity', statement: 'Beyond convention' },
-        { index: '04', label: 'Live Subdomain', statement: 'hr.razeth.com/hrd' },
+        { index: '04', label: 'Live Subdomain', statement: 'hr.razeth.com/login' },
       ],
     },
     about: {
@@ -272,6 +301,37 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       copyright: '© 2026 Razeth',
       github: 'GitHub',
     },
+    loginPage: {
+      backHome: 'Back to razeth.com',
+      eyebrow: 'RAZETH · ACCESS GATEWAY',
+      headline: 'Sign in to your Razeth workspace.',
+      subcopy:
+        'Verify your credentials on razeth.com. Once authenticated, you will be redirected directly to app.razeth.com.',
+      routeLabel: 'Post-authentication destination',
+      otherPortals: 'Other subdomain portals',
+      signInTitle: 'Account Sign In',
+      signInSubtitle: 'Enter your Razeth credentials to continue to app.razeth.com.',
+      setupTitle: 'Initialize Workspace Access',
+      setupSubtitle:
+        'First-time setup: claim the initial owner email and password to activate sign-in on this instance.',
+      emailLabel: 'Email address',
+      emailPlaceholder: 'you@razeth.com',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter your password',
+      confirmPasswordLabel: 'Confirm password',
+      confirmPasswordPlaceholder: 'Re-enter your password',
+      signInButton: 'Sign In to app.razeth.com',
+      signingIn: 'Verifying credentials…',
+      setupButton: 'Create Owner Access & Sign In',
+      settingUp: 'Securing credentials…',
+      redirectingTitle: 'Authentication verified',
+      redirectingBody: 'Redirecting you securely to app.razeth.com…',
+      continueNow: 'Open app.razeth.com now',
+      signOutStay: 'Cancel & Sign out',
+      errEmail: 'Please enter a valid email address.',
+      errPasswordLength: 'Password must be at least 8 characters.',
+      errPasswordMismatch: 'Passwords do not match.',
+    },
   },
   km: {
     nav: {
@@ -315,7 +375,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { index: '01', label: 'ស្ថាបត្យកម្ម', statement: 'ប្រព័ន្ធដែលអាចពង្រីកបាន' },
         { index: '02', label: 'វិស្វកម្ម', statement: 'ភាពច្បាស់លាស់ដោយការរចនា' },
         { index: '03', label: 'ភាពច្នៃប្រឌិត', statement: 'លើសពីទម្លាប់ធម្មតា' },
-        { index: '04', label: 'Subdomain ផ្ទាល់', statement: 'hr.razeth.com/hrd' },
+        { index: '04', label: 'Subdomain ផ្ទាល់', statement: 'hr.razeth.com/login' },
       ],
     },
     about: {
@@ -409,6 +469,37 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       copyright: '© 2026 Razeth',
       github: 'GitHub',
     },
+    loginPage: {
+      backHome: 'ត្រឡប់ទៅ razeth.com',
+      eyebrow: 'RAZETH · ច្រកចូលប្រព័ន្ធ',
+      headline: 'ចូលប្រើប្រាស់ប្រព័ន្ធ Razeth របស់អ្នក។',
+      subcopy:
+        'ផ្ទៀងផ្ទាត់គណនីរបស់អ្នកលើ razeth.com។ បន្ទាប់ពីជោគជ័យ អ្នកនឹងត្រូវបានបញ្ជូនបន្តទៅ app.razeth.com ដោយស្វ័យប្រវត្តិ។',
+      routeLabel: 'គោលដៅបន្ទាប់ពីចូលគណនី',
+      otherPortals: 'ប្រព័ន្ធដែនរងផ្សេងទៀត',
+      signInTitle: 'ចូលគណនី',
+      signInSubtitle: 'បញ្ចូលព័ត៌មានគណនី Razeth ដើម្បីបន្តទៅ app.razeth.com។',
+      setupTitle: 'កំណត់គណនីម្ចាស់ដំបូង',
+      setupSubtitle:
+        'ការដំឡើងលើកដំបូង៖ កំណត់អ៊ីមែល និងពាក្យសម្ងាត់ម្ចាស់ដើម្បីបើកការចូលប្រើប្រាស់។',
+      emailLabel: 'អាសយដ្ឋានអ៊ីមែល',
+      emailPlaceholder: 'you@razeth.com',
+      passwordLabel: 'ពាក្យសម្ងាត់',
+      passwordPlaceholder: 'បញ្ចូលពាក្យសម្ងាត់',
+      confirmPasswordLabel: 'បញ្ជាក់ពាក្យសម្ងាត់',
+      confirmPasswordPlaceholder: 'បញ្ចូលពាក្យសម្ងាត់ម្ដងទៀត',
+      signInButton: 'ចូលទៅកាន់ app.razeth.com',
+      signingIn: 'កំពុងផ្ទៀងផ្ទាត់…',
+      setupButton: 'បង្កើតគណនី និងចូលប្រើប្រាស់',
+      settingUp: 'កំពុងរក្សាទុកសុវត្ថិភាព…',
+      redirectingTitle: 'ការផ្ទៀងផ្ទាត់ជោគជ័យ',
+      redirectingBody: 'កំពុងបញ្ជូនអ្នកទៅកាន់ app.razeth.com…',
+      continueNow: 'បើក app.razeth.com ឥឡូវនេះ',
+      signOutStay: 'បោះបង់ និងចាកចេញ',
+      errEmail: 'សូមបញ្ចូលអាសយដ្ឋានអ៊ីមែលដែលត្រឹមត្រូវ។',
+      errPasswordLength: 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៨ តួអក្សរ។',
+      errPasswordMismatch: 'ពាក្យសម្ងាត់មិនដូចគ្នាទេ។',
+    },
   },
   fr: {
     nav: {
@@ -452,7 +543,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
         { index: '01', label: 'Architecture', statement: 'Systèmes évolutifs' },
         { index: '02', label: 'Ingénierie', statement: 'Précision par conception' },
         { index: '03', label: 'Créativité', statement: 'Au-delà des conventions' },
-        { index: '04', label: 'Sous-domaine', statement: 'hr.razeth.com/hrd' },
+        { index: '04', label: 'Sous-domaine', statement: 'hr.razeth.com/login' },
       ],
     },
     about: {
@@ -547,6 +638,37 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     footer: {
       copyright: '© 2026 Razeth',
       github: 'GitHub',
+    },
+    loginPage: {
+      backHome: 'Retour à razeth.com',
+      eyebrow: 'RAZETH · PORTAIL D’ACCÈS',
+      headline: 'Connectez-vous à votre espace Razeth.',
+      subcopy:
+        'Vérifiez vos identifiants sur razeth.com. Une fois authentifié, vous serez redirigé directement vers app.razeth.com.',
+      routeLabel: 'Destination après connexion',
+      otherPortals: 'Autres portails de sous-domaines',
+      signInTitle: 'Connexion au compte',
+      signInSubtitle: 'Saisissez vos identifiants Razeth pour accéder à app.razeth.com.',
+      setupTitle: 'Initialiser l’accès propriétaire',
+      setupSubtitle:
+        'Premier démarrage : définissez l’e-mail et le mot de passe initiaux pour activer la connexion.',
+      emailLabel: 'Adresse e-mail',
+      emailPlaceholder: 'vous@razeth.com',
+      passwordLabel: 'Mot de passe',
+      passwordPlaceholder: 'Saisissez votre mot de passe',
+      confirmPasswordLabel: 'Confirmer le mot de passe',
+      confirmPasswordPlaceholder: 'Ressaisissez votre mot de passe',
+      signInButton: 'Se connecter à app.razeth.com',
+      signingIn: 'Vérification en cours…',
+      setupButton: 'Créer l’accès et se connecter',
+      settingUp: 'Sécurisation des identifiants…',
+      redirectingTitle: 'Authentification confirmée',
+      redirectingBody: 'Redirection sécurisée vers app.razeth.com…',
+      continueNow: 'Ouvrir app.razeth.com maintenant',
+      signOutStay: 'Annuler et se déconnecter',
+      errEmail: 'Veuillez saisir une adresse e-mail valide.',
+      errPasswordLength: 'Le mot de passe doit contenir au moins 8 caractères.',
+      errPasswordMismatch: 'Les mots de passe ne correspondent pas.',
     },
   },
 };
